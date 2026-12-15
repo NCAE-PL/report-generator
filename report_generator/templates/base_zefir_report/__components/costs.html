@@ -1,0 +1,40 @@
+<div class="row g-3 align-items-stretch">
+  <div class="col-xl-6">
+    <div class="card card-modern mb-3">
+      <div class="card-title">
+        Rozkład kosztów skumulowanych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Zestawienie udziału głównych składników kosztowych w całkowitym budżecie całego analizowanego okresu. Wykres służy do identyfikacji kluczowych czynników wpływających na wynik finansowy scenariusza, umożliwiając porównanie łącznej skali nakładów inwestycyjnych (CAPEX) względem kosztów operacyjnych, paliwowych oraz środowiskowych.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ costs.total_costs | safe }}
+      </div>
+    </div>
+    <div class="card card-modern">
+      <div class="card-title">
+        Koszty roczne z podziałem na kategorie
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Prezentacja rozkładu rocznych nakładów finansowych w czasie z podziałem na główne kategorie kosztowe. Wizualizacja pozwala na analizę zmienności wydatków w poszczególnych latach horyzontu czasowego oraz obserwację wzajemnych relacji pomiędzy kosztami stałymi a zmiennymi w ramach przyjętej ścieżki transformacji.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ costs.yearly_costs | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Koszty roczne z podziałem na technologie
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Szczegółowa analiza wpływu poszczególnych rozwiązań technicznych i zasobów na roczny koszt systemowy. Wykres umożliwia precyzyjne wskazanie technologii generujących największe obciążenia finansowe w danym punkcie czasowym oraz pozwala na monitorowanie zmian w strukturze wydatków wynikających z ewolucji miksu energetycznego.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ costs.technology_costs | safe }}
+      </div>
+    </div>
+  </div>
+
+</div>

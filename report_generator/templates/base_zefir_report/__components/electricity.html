@@ -1,0 +1,67 @@
+<div class="row g-3 align-items-stretch">
+  <div class="col-xl-4 col-lg-12">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Zapotrzebowanie
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Prognoza całkowitego zapotrzebowania na energię elektryczną w podziale na poszczególne sektory odbiorców. Wizualizacja umożliwia analizę struktury popytu oraz monitorowanie zmian w natężeniu zużycia energii w ramach przyjętego horyzontu czasowego, stanowiąc punkt odniesienia dla planowania bilansu mocy.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ ee_inner.demand | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-lg-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Moc zainstlowana w źródłach lokalnych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Zestawienie nominalnego potencjału jednostek rozproszonych oraz magazynów energii zlokalizowanych bezpośrednio u odbiorców. Wizualizacja pozwala na ocenę rozwoju decentralizacji systemu oraz skali inwestycji w infrastrukturę lokalną.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ ee_inner.installed_capacity | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-lg-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Moc zainstlowana w źródłach centralnych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Prezentacja potencjału wytwórczego wielkoskalowych jednostek systemowych. Wykres obrazuje zdolność infrastruktury centralnej do zabezpieczenia stabilności systemu i stanowi wskaźnik dostępności mocy dyspozycyjnej w skali makro.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ ee_outer.installed_capacity | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Generacja w źródłach lokalnych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Analiza wolumenu energii elektrycznej faktycznie wytworzonej przez jednostki lokalne i rozproszone. Umożliwia weryfikację stopnia pokrycia zapotrzebowania przez źródła własne odbiorców oraz ocenę wpływu lokalnej produkcji na odciążenie sieci przesyłowych.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ ee_inner.generation | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Generacja w źródłach centralnych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Zestawienie energii dostarczonej przez centralne źródła wytwórcze do systemu elektroenergetycznego. Wizualizacja przedstawia rolę systemowej infrastruktury energetycznej w bilansowaniu całkowitego zapotrzebowania w ujęciu czasowym.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ ee_outer.generation | safe }}
+      </div>
+    </div>
+  </div>
+</div>

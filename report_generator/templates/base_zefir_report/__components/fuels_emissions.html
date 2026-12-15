@@ -1,0 +1,54 @@
+<div class="row g-3 align-items-stretch">
+  <div class="col-xl-4 col-lg-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Zużycie paliw stałych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Zestawienie wolumenu wykorzystania surowców stałych w podziale na ich rodzaje oraz przeznaczenie. Wykres umożliwia monitorowanie całkowitego zapotrzebowania na paliwa stałe w systemie oraz pozwala na ocenę ich roli jako nośnika energii w całym horyzoncie czasowym analizy.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ fuels.solid_fuels | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-lg-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Zużycie paliw gazowych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Analiza struktury i dynamiki wykorzystania paliw gazowych przez poszczególne technologie. Wizualizacja służy do identyfikacji stopnia zależności systemu od paliw gazowych oraz pozwala na śledzenie zmian w zapotrzebowaniu na te nośniki w miarę ewolucji miksu energetycznego.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ fuels.gas_fuels | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-lg-5">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Zużycie paliw ciekłych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Prezentacja skali wykorzystania paliw ciekłych oraz ich zamienników w procesach wytwórczych. Wykres pozwala na ocenę zapotrzebowania na tę grupę produktów w czasie oraz ułatwia analizę wpływu technologii opartych na paliwach ciekłych na bilans energetyczny scenariusza.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ fuels.liquid_fuels | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-5 col-lg-7">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Emisje CO2
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Zestawienie ilości dwutlenku węgla (CO2) wprowadzanego do atmosfery w wyniku procesów energetycznych. Wykres umożliwia monitorowanie śladu węglowego przyjętego scenariusza, pozwalając na ocenę skuteczności działań redukcyjnych oraz śledzenie postępów w zakresie dekarbonizacji analizowanego systemu.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ emissions.yearly_emissions | safe }}
+      </div>
+    </div>
+  </div>
+</div>

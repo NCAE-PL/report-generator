@@ -1,0 +1,62 @@
+<section id="hourly_generation">
+  <h2 class="mb-4">
+    <i class="bi bi-lightning-charge text-primary me-2"></i>
+    Generacja energii
+  </h2>
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs" id="generation-tabs" role="tablist">
+    {% for tab in hourly_generation_data %}
+      <li class="nav-item" role="presentation">
+        <button
+          class="nav-link {% if loop.first %}active{% endif %}"
+          id="tab-{{ slugify(tab.title) }}"
+          data-bs-toggle="tab"
+          data-bs-target="#hourly_generation_tab-{{ slugify(tab.title) }}"
+          type="button"
+          role="tab"
+          aria-controls="hourly_generation_tab-{{ slugify(tab.title) }}"
+          aria-selected="{{ 'true' if loop.first else 'false' }}"
+        >
+          {{ tab.title }}
+        </button>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <!-- Tab Content -->
+  <div class="tab-content border border-top-0 rounded-bottom p-4">
+    {% for tab in hourly_generation_data %}
+      <div
+        class="tab-pane fade {% if loop.first %}show active{% endif %}"
+        id="hourly_generation_tab-{{ slugify(tab.title) }}"
+        role="tabpanel"
+        aria-labelledby="hourly_generation_tab-{{ slugify(tab.title) }}"
+      >
+        <!-- Wybór roku -->
+        <div class="mb-3">
+          <label for="year-select-{{ slugify(tab.title) }}" class="form-label">Wybierz rok:</label>
+          <select
+            class="form-select section-link"
+            id="year-select-{{ slugify(tab.title) }}"
+          >
+            {% for year in tab.years %}
+              <option value="{{ slugify(tab.title) }}_{{ year }}" {% if loop.first %}selected{% endif %}>
+                {{ year }}
+              </option>
+            {% endfor %}
+          </select>
+
+          {% for year in tab.years %}
+            <section class="content-section{% if loop.first %} active{% else %} d-none{% endif %}" id="{{ slugify(tab.title) }}_{{ year }}">
+              <div class="chart-container mt-3">
+                <!-- Wykres generacji dla wybranego roku -->
+                {{ tab.years[year] | safe }}
+              </div>
+            </section>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>

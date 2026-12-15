@@ -1,0 +1,71 @@
+[project]
+name = "report_generator"
+dynamic = ["version"]
+description = "A Python package for generating reports from data"
+dependencies = ["jinja2", "pandas", "plotly", "openpyxl"]
+
+[project.scripts]
+generate_report = "report_generator.cli:main"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.hatch.version]
+path = "__version__.py"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["report_generator*"]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-xdist>=3.0",
+]
+dev = [
+    "ruff>=0.8.0",
+    "coverage>=7.6.0",
+]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+testpaths = [
+    "test",
+]
+python_files = [
+    "test_*.py",
+]
+
+[tool.ruff]
+line-length = 120
+lint.fixable = ["ALL"]
+lint.unfixable = []
+lint.ignore = ["D212", "D100"]
+lint.select = [
+    # pycodestyle
+    "E",
+    # Pyflakes
+    "F",
+    # pyupgrade
+    "UP",
+    # flake8-bugbear
+    "B",
+    # flake8-simplify
+    "SIM",
+    # isort
+    "I",
+    # type checking
+    "T",
+    # docstrings
+    "D",
+    # annotations
+    "ANN",
+    # arguments
+    "ARG",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"test/*" = ["ANN", "D"]

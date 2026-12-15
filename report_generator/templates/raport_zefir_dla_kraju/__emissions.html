@@ -1,0 +1,23 @@
+<section id="emissions">
+  <h2 class="mb-4">
+    <i class="bi bi-cloud-fog2 text-danger me-2"></i>
+    Emisje gazów cieplarnianych
+  </h2>
+
+  <p>
+    Scenariusz przedstawia przewidywane zmiany w emisjach gazów cieplarnianych związanych z produkcją i wykorzystaniem energii do 2050 roku. W szczególności uwzględniono emisje pochodzące ze <strong>spalania paliw kopalnych</strong> – węgla, gazu ziemnego i biomasy – w elektroenergetyce, ciepłownictwie i przemyśle.
+  </p>
+
+  <p>
+    Wraz z transformacją miksu energetycznego oraz spadkiem udziału źródeł emisyjnych, emisje CO₂ ulegają systematycznemu zmniejszeniu. Do 2050 roku emisje z sektora energii mają spaść o <!-- PLACEHOLDER: % spadku emisji --> w porównaniu z poziomem z roku 2024.
+  </p>
+
+  <p>
+    <em>W 2024 roku całkowite emisje wynosiły około <!-- PLACEHOLDER: wartość emisji w 2024, np. 120 Mt CO₂eq -->, podczas gdy w 2050 roku prognozowany poziom to około <!-- PLACEHOLDER: wartość emisji w 2050 -->.</em>
+  </p>
+
+  <div class="chart-container mt-4">
+    <!-- Tu osadzony zostanie wykres emisji -->
+    {{ emission_data | safe }}
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<section id="demand">
+  <h2 class="mb-4">
+    <i class="bi bi-graph-up-arrow text-primary me-2"></i>
+    Zapotrzebowanie na energię
+  </h2>
+
+  <p>
+    W ramach scenariusza przedstawiono prognozowane zmiany w zapotrzebowaniu na energię w różnych sektorach. Dane obejmują zarówno energię elektryczną, jak i ciepło, uwzględniając rosnącą elektryfikację oraz rozwój nowych technologii takich jak <strong>produkcja zielonego wodoru</strong>, <strong>ładowanie pojazdów elektrycznych</strong> czy <strong>magazynowanie energii</strong>.
+  </p>
+
+  <!-- Nav tabs -->
+  <ul class="nav nav-tabs" id="demandTabs" role="tablist">
+    {% for tab in yearly_demand_data %}
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link {% if loop.first %}active{% endif %}"
+        id="tab-demand-{{ tab.title.replace(' ', '_') }}"
+        data-bs-toggle="tab"
+        data-bs-target="#demand_tab-{{ tab.title.replace(' ', '_') }}"
+        type="button"
+        role="tab"
+        aria-controls="demand_tab-{{ tab.title.replace(' ', '_') }}"
+        aria-selected="{{ 'true' if loop.first else 'false' }}"
+      >
+        {{ tab.title }}
+      </button>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <!-- Tab panes -->
+  <div class="tab-content border border-top-0 rounded-bottom p-4" id="demandTabsContent">
+    {% for tab in yearly_demand_data %}
+    <div
+      class="tab-pane fade {% if loop.first %}show active{% endif %}"
+      id="demand_tab-{{ tab.title.replace(' ', '_') }}"
+      role="tabpanel"
+      aria-labelledby="tab-demand-{{ tab.title.replace(' ', '_') }}"
+    >
+      <div class="chart-container">
+        {{ tab.content | safe }}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

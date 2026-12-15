@@ -1,0 +1,44 @@
+{% from "__utils.j2" import render_tab_view %}
+
+<details class="mt-3" id="ograniczenia-details">
+  <summary class="h6">Szczegóły ograniczeń — wykresy i opis wpływu na model</summary>
+  <div class="mt-3">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="border rounded p-3">
+          <h5 class="h6">Dostępność paliw</h5>
+          <p class="small text-muted">Dla każdej kategorii paliwa (stałe, gazowe, ciekłe) pokazujemy prognozowaną dostępność. Limity te wpływają na to, jakie paliwa i w jakich ilościach model może przydzielić do poszczególnych technologii; brak limitu oznacza, że paliwo nie ogranicza alokacji.</p>
+          <div class="mt-2">
+            {{ render_tab_view(fuel_limits) }}
+          </div>
+        </div>
+        <div class="border rounded p-3 mt-3">
+          <h5 class="h6">Ścieżki rozwoju mocy i harmonogramy</h5>
+          <p class="small text-muted">Pokazujemy przyjęte harmonogramy wdrożeń i ścieżki rozwoju mocy. Umożliwia to ocenę temporalnego wpływu ograniczeń na dostępność nowych mocy i na zgodność z celami klimatycznymi.</p>
+          <div class="mt-2">
+            {{ implementation_timeline | safe }}
+          </div>
+        </div>
+      </div>
+
+<!--      <div class="col-lg-6">-->
+<!--        <div class="border rounded p-3 h-100">-->
+<!--          <h5 class="h6">Ograniczenia emisyjne</h5>-->
+<!--          <p class="small text-muted">Limity emisji (np. tCO₂/rok) wpływają bezpośrednio na koszty systemowe i na to, które technologie są preferowane (np. niskoemisyjne). W modelu ograniczenia emisyjne mogą wymuszać zmianę miksu na bardziej odnawialny lub zwiększyć koszty operacyjne przez zakup uprawnień.</p>-->
+<!--          <div class="mt-2">-->
+<!--            {{ emission_limits | safe }}-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+      <div class="col-lg-5">
+        <div class="border rounded p-3">
+          <h5 class="h6">Tempo przyrostu mocy</h5>
+          <p class="small text-muted">Maksymalne tempo przyrostu mocy (GW/rok) ogranicza jak szybko nowe moce mogą wejść do systemu. Jeśli wartość jest niska, transformacja następuje wolniej i może wymagać innych rozwiązań (magazyny, importy).</p>
+          <div class="mt-2">
+            {{ capacity_additions | safe }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</details>

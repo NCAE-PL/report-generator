@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pl">
+{% from "__utils.j2" import render_tab_view %}
+<head>
+  <meta charset="UTF-8">
+  <title>Założenia scenariuszy — Zefir dla Polski</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="/reports/assets__hidden/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/reports/assets__hidden/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/reports/assets__hidden/base_style.css" rel="stylesheet">
+  <script src="scripts.js"></script>
+</head>
+<body>
+  <div class="container-xl mt-4">
+
+    <header class="d-flex align-items-center justify-content-between mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <div class="logo-placeholder">
+          <img src="/reports/assets__hidden/images/Zefir-logo.png" alt="Logo Zefir">
+        </div>
+        <div>
+          <h1 class="h5 mb-0">Założenia scenariuszy</h1>
+          <div class="muted small">Dokument zawierający kluczowe parametry i ograniczenia używane w scenariuszach modelu Zefir dla Polski.</div>
+        </div>
+      </div>
+      <div class="text-end muted small">Wersja: 1.0 · Data: {{ date_today() }}</div>
+    </header>
+
+    <!-- Założenia główne -->
+    <section class="section-card" id="zalozenia-glowne">
+      <h2 class="h6 mb-3">Założenia główne</h2>
+
+      <div class="row g-3 align-items-start">
+        <!-- ensure equal heights for cards in this row -->
+        <!-- Lewa kolumna: założenia (kafelki) -->
+        <div class="col-lg-6">
+           <div class="row g-3">
+            <div class="col-md-6">
+              <div class="info-card">
+                <div class="info-card-header d-flex align-items-center gap-2">
+                  <div class="icon-circle"><i class="bi bi-calendar4-week" aria-hidden="true"></i></div>
+                  <div>
+                    <div class="title">Horyzont analizy</div>
+<!--                    <div class="desc">25 lat (2025–2050)</div>-->
+                  </div>
+                </div>
+                <div>
+                  <div class="small-muted">Analiza obejmuje okres ćwierćwiecza dla oceny trendów.</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-card">
+                <div class="info-card-header d-flex align-items-center gap-2">
+                  <div class="icon-circle"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
+                  <div>
+                    <div class="title">Skala analizy</div>
+<!--                    <div class="desc">cała Polska</div>-->
+                  </div>
+                </div>
+                <div>
+                  <div class="small-muted">Zakres przestrzenny obejmuje cały kraj.</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-card">
+                <div class="info-card-header d-flex align-items-center gap-2">
+                  <div class="icon-circle"><i class="bi bi-currency-dollar" aria-hidden="true"></i></div>
+                  <div>
+                    <div class="title">Waluta</div>
+<!--                    <div class="desc">PLN (ceny stałe)</div>-->
+                  </div>
+                </div>
+                <div>
+                  <div class="small-muted">Wartości finansowe wyrażone w złotych (PLN), rok referencyjny.</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="info-card">
+                <div class="info-card-header d-flex align-items-center gap-2">
+                  <div class="icon-circle"><i class="bi bi-percent" aria-hidden="true"></i></div>
+                  <div>
+                    <div class="title">Stopa dyskonta</div>
+<!--                    <div class="desc">5%</div>-->
+                  </div>
+                </div>
+                <div>
+                  <div class="small-muted">Stała stopa dyskonta przyjęta dla analiz ekonomicznych: 5%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna: Poziom agregacji (jako podwójny kafelek) -->
+        <div class="col-lg-6">
+          <div class="info-card" style="height:100%;flex-direction:column;justify-content:flex-start;">
+            <div class="info-card-header d-flex align-items-center gap-2 w-100 mb-2">
+              <div class="icon-circle" style="margin-right:12px"><i class="bi bi-columns-gap" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Poziom agregacji danych</div>
+<!--                <div class="desc">Lata co 5 lat · Technologie agregowane po paliwie i typie</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted">Wyniki prezentowane w interwałach pięcioletnich; technologie grupowane według paliwa i typu (elektrownie, magazyny, ciepłownie).</div>
+            </div>
+            <div class="row g-2 w-100 mt-2 equal-height">
+              <div class="col-md-6">
+                <div class="info-card" style="padding:10px;">
+                  <div class="info-card-header d-flex align-items-center gap-2">
+                    <div class="icon-circle"><i class="bi bi-calendar2-check" aria-hidden="true"></i></div>
+                    <div>
+                      <div class="title">Lata</div>
+<!--                      <div class="desc">co 5 lat</div>-->
+                    </div>
+                  </div>
+                  <div>
+                    <div class="small-muted">Interwały pięcioletnie dla przeglądu trendów.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="info-card" style="padding:10px;">
+                  <div class="info-card-header d-flex align-items-center gap-2">
+                    <div class="icon-circle"><i class="bi bi-box-seam" aria-hidden="true"></i></div>
+                    <div>
+                      <div class="title">Technologie</div>
+<!--                      <div class="desc">po paliwie i typie</div>-->
+                    </div>
+                  </div>
+                  <div>
+                    <div class="small-muted">Grupowanie według paliwa i roli technologii.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% include "__components/scenarios.html" %}
+
+    <!-- Grupy odbiorców -->
+    <section class="section-card" id="grupy-odbiorcow">
+      <h2 class="h6 mb-3">Grupy odbiorców</h2>
+
+      <!-- Grupy odbiorców jako osobny wiersz z kolumnami -->
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+
+        <div class="col">
+          <div class="info-card h-100 p-3">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-house-fill" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Gospodarstwa jednorodzinne</div>
+<!--                <div class="desc">Domy jednorodzinne</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted mt-2">Obejmuje profile użytkowania i systemy grzewcze charakterystyczne dla domów jednorodzinnych.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="info-card h-100 p-3">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-building" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Gospodarstwa wielorodzinne</div>
+<!--                <div class="desc">Budynki wielorodzinne</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted mt-2">Uwzględnia centralne systemy grzewcze oraz wspólne przyłącza sieciowe.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="info-card h-100 p-3">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-briefcase-fill" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Użytkownicy przemysłowi i komercyjni</div>
+<!--                <div class="desc">Inne</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted mt-2">Kategoria obejmuje mniejsze obiekty usługowe i komercyjne niezawarte w innych grupach.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="info-card h-100 p-3">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-tools" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Przemysł</div>
+<!--                <div class="desc">Zakłady przemysłowe</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted mt-2">Obiekty przemysłowe o zróżnicowanym profilu zużycia energii i specyficznych wymaganiach procesowych.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="info-card h-100 p-3">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-bus-front-fill" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Transport publiczny</div>
+<!--                <div class="desc">Tramwaje, autobusy, trolejbusy</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted mt-2">Zapotrzebowanie od transportu publicznego — specyficzne profile ładowania i intensywność użytkowania.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="info-card h-100 p-3">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-car-front-fill" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Transport lokalny</div>
+<!--                <div class="desc">Prywatne pojazdy i floty miejskie</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted mt-2">Ładowanie indywidualne i flotowe, wpływ na lokalne profile zapotrzebowania.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="info-card h-100 p-3">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-cpu-fill" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Centra danych</div>
+<!--                <div class="desc">Serwerownie i chmury obliczeniowe</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted mt-2">Duże obiekty o stabilnym, wysokim zapotrzebowaniu energetycznym (PUE, IT load).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="info-card h-100 p-3">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Produkcja wodoru</div>
+<!--                <div class="desc">Elektrolizery</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted mt-2">Popyt na energię związany z produkcją wodoru — zależny od planowanej mocy elektrolizerów.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rozwinięte szczegóły i pełne tabele ukryte w sekcji details -->
+      <details class="mt-3" id="grupy-odbiorcow-details">
+        <summary class="h6">Szczegóły: definicje, źródła danych i interpretacja</summary>
+        <div class="mt-3">
+          <div class="row  g-3">
+            <div class="section-card p-3">
+              <h4 class="h6 mb-2">Jak czytać wykresy</h4>
+              <p class="small text-muted mb-2">Poniższe wykresy pokazują prognozy przyjęte w modelu dla horyzontu analizy. Wszystkie wartości energii są podane w MWh/rok, a obliczenia łączne dla kategorii mieszkalnych uwzględniają liczbę obiektów.</p>
+
+              <div class="row g-3">
+                <div class="col-lg-8">
+                  <div class="border rounded p-3 h-100">
+                    <div class="d-flex align-items-start mb-2">
+                      <div class="me-2 text-primary" style="font-size:1.25rem"><i class="bi bi-bar-chart-fill"></i></div>
+                      <div>
+                        <div class="fw-semibold">Zapotrzebowanie w mieszkalnictwie</div>
+                        <div class="small text-muted">Wykres przedstawia prognozy zapotrzebowania elektrycznego i cieplnego dla kategorii: <em>Jednorodzinne</em>, <em>Wielorodzinne</em> i <em>Inne</em>. Przedstawione są wartości jednostkowe (na jeden obiekt)</div>
+                      </div>
+                    </div>
+                    <!-- miejsce na wykres -->
+                    <div class="lazy-load" data-url="plots/local_demand_plot.html">
+                      <div class="chart-placeholder" style="min-height:300px;"></div>
+                    </div>
+                    <hr>
+                    <div class="small text-muted">
+                      Kategorie mieszkalne:
+                      <ul class="mb-0">
+                        <li><strong>Jednorodzinne</strong> — domy wolnostojące i bliźniaki; zwykle wyższe zużycie ciepła na obiekt (indywidualne ogrzewanie) oraz zróżnicowane profile godzinowe zależne od obecności mieszkańców.</li>
+                        <li><strong>Wielorodzinne</strong> — budynki mieszkaniowe i bloki; często centralne ogrzewanie, niższe zużycie ciepła i elektryczności na jednostkę, ale bardziej stabilne profile godzinowe.</li>
+                        <li><strong>Inne</strong> — małe budynki mieszkalno‑usługowe, domy wielorodzinne o nietypowych profilach lub małe wspólnoty. Mogą łączyć cechy obu powyższych kategorii.</li>
+                      </ul>
+                      Wszystkie kategorie różnią się średnim zapotrzebowaniem elektrycznym i cieplnym na jednostkę oraz charakterystyką profilu godzinowego (np. szczyty poranne i wieczorne, sezonowość grzewcza). W analizie ważne jest rozróżnienie wartości jednostkowych (per_unit) od wartości agregowanych (total).
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4">
+                  <div class="border rounded p-3 h-100">
+                    <div class="d-flex align-items-start mb-2">
+                      <div class="me-2 text-success" style="font-size:1.25rem"><i class="bi bi-people-fill"></i></div>
+                      <div>
+                        <div class="fw-semibold">Liczba obiektów</div>
+                        <div class="small text-muted">Pokazuje liczbę jednostek w każdej kategorii (np. liczba domów jednorodzinnych). Wpływa bezpośrednio na wartości zsumowane w wykresie głównym.</div>
+                      </div>
+                    </div>
+                    <div class="lazy-load" data-url="plots/local_number_plot.html">
+                      <div class="chart-placeholder" style="min-height:300px;"></div>
+                    </div>
+                    <div class="small text-muted">
+                      To jest prognoza przyrostu obiektów: wykres pokazuje, jak liczba budynków w poszczególnych kategoriach może zmieniać się w czasie zgodnie z przyjętymi założeniami demograficznymi i planami zabudowy. Zmiana liczby obiektów bezpośrednio wpływa na łączną wolumenową prognozę zapotrzebowania (count × per_unit).
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- sekcja z interpretacją i praktycznymi wskazówkami -->
+              <div class="row g-3 mt-3">
+                <div class="col-12">
+                  <div class="border rounded p-3 bg-light">
+                    <h5 class="h6 mb-2">Co to oznacza dla planowania</h5>
+                    <ul class="small text-muted mb-0">
+                      <li><strong>Skala zapotrzebowania:</strong> duże kategorie mieszkalne (wysoki count) generują znaczną część łącznego popytu — priorytet dla rozwoju sieci i magazynów.</li>
+                      <li><strong>Efektywność energetyczna:</strong> obniżenie konsumpcji per_unit (np. termomodernizacja) ma istotny wpływ, szczególnie gdy liczba obiektów jest duża.</li>
+                      <li><strong>Czułość prognoz:</strong> wyniki zależą od założeń dotyczących liczby obiektów i zużycia per_unit — sprawdź warianty scenariuszy dla oceny niepewności.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Osobny panel: zapotrzebowanie sektorów (sumaryczne) -->
+          <div class="row g-3">
+            <div class="section-card p-3">
+              <div class="d-flex align-items-start mb-2">
+                <div class="me-2 text-warning" style="font-size:1.25rem"><i class="bi bi-info-circle-fill"></i></div>
+                <div>
+                  <div class="fw-semibold">Zapotrzebowanie w sektorach (sumaryczne)</div>
+                  <div class="small text-muted">Wykres prezentuje sumaryczne zapotrzebowanie dla sektorów: Przemysł, Transport, Transport lokalny, Centra danych, Wodór. Wartości przedstawione są jako agregaty roczne (MWh/rok).</div>
+                </div>
+              </div>
+              <hr>
+              <div class="row gy-3">
+                <div class="col-lg-4 d-flex flex-column justify-content-center">
+                  <ul class="small text-muted mb-0">
+                    <li><strong>Kategorie:</strong>
+                      <ul>
+                        <li><strong>Przemysł</strong> — duże zakłady produkcyjne, zakłady chemiczne, huty; prognozy wynikają z planów produkcyjnych, intensywności energetycznej i modernizacji procesów.</li>
+                        <li><strong>Transport publiczny</strong> — tramwaje, trolejbusy, elektryczne autobusy; prognoza zapotrzebowania elektrycznego zależy od długości i częstotliwości kursów, stopnia elektryfikacji taboru oraz liczby przejeżdżanych kilometrów.</li>
+                        <li><strong>Transport lokalny</strong> — prywatne pojazdy elektryczne, floty miejskie, ładowanie indywidualne; zapotrzebowanie wynika z liczby pojazdów, przebiegu rocznego i wzorca ładowania.</li>
+                        <li><strong>Centra danych</strong> — serwerownie i chmury obliczeniowe; prognoza opiera się na mocy IT, wskaźniku PUE (Power Usage Effectiveness) i prognozowanym wzroście zapotrzebowania na usługi cyfrowe.</li>
+                        <li><strong>Produkcja wodoru</strong> — elektrolizery; zapotrzebowanie elektryczne jest funkcją planowanej mocy elektrolizerów, ich czasu pracy i efektywności.</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-lg-8">
+                  <div class="lazy-load" data-url="plots/global_demand_plot.html">
+                    <div class="chart-placeholder" style="min-height:300px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Moce bazowe -->
+    <section class="section-card" id="moce-bazowe">
+      <div class="lazy-load" data-url="plots/installed_capacity_section.html">
+        <div class="chart-placeholder" style="min-height:400px;"></div>
+      </div>
+    </section>
+
+    <!-- Koszty -->
+    <section class="section-card" id="koszty">
+      <h2 class="h6">Koszty</h2>
+      <div class="border rounded p-3" style="display:flex;">
+        <div class="d-flex align-items-center">
+          <div class="icon-circle me-3"><i class="bi bi-clipboard-data" aria-hidden="true"></i></div>
+          <div>
+            <h3 class="h6 mb-0">Przegląd kosztów</h3>
+            <div class="small text-muted">
+              Sekcja prezentuje przyjęte w poszczególnych latach koszty paliw, koszty emisji oraz bazowe parametry CAPEX/OPEX używane w modelu. Wykresy poniżej ilustrują przyjęte na przestrzeni okresu analizy scenariusze kosztowe i ich wpływ na decyzje inwestycyjne i operacyjne.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Główny layout: wykres paliw (lewa) + kafelki po prawej -->
+      <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div class="d-flex align-items-center">
+                <div class="icon-circle me-3"><i class="bi bi-fuel-pump-fill" aria-hidden="true"></i></div>
+                <div>
+                  <h3 class="h6 mb-0">Koszty paliw</h3>
+                  <div class="small text-muted">Prognozy cen paliw stałych, gazowych i ciekłych (jednostki: PLN/t, PLN/m³, PLN/l). Wykres pomaga ocenić presję kosztową na miks paliwowy.</div>
+                </div>
+              </div>
+<!--              <div class="small text-muted">Jednostki: PLN</div>-->
+            </div>
+            <div class="lazy-load" data-url="plots/fuels_data_plot.html">
+              <div class="chart-placeholder" style="min-height:300px;"></div>
+            </div>
+            <div class="small-muted mt-2">
+              Uwaga: z uwagi na powielanie się niektórych paliw w systemach centralnych i loklalnych, przyjęto oznaczenia DH oraz NDH dla odróżnienia paliw stosowanych w sieciach ciepłowniczych (DH) od tych używanych w systemach indywidualnych (NDH).
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="d-flex flex-column gap-3">
+            <div class="info-card" style="align-items:flex-start;">
+              <div class="info-card-header d-flex align-items-center gap-2">
+                <div class="icon-circle"><i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i></div>
+                <div>
+                  <div class="title">Koszty emisji (ETS)</div>
+                  <div class="desc">Prognozy kosztów uprawnień do emisji CO₂ (PLN/tCO₂) — wpływają na opłacalność technologii paliwowych.</div>
+                </div>
+              </div>
+              <div>
+                <div class="mt-2">
+                  <div class="lazy-load" data-url="plots/emissions_data_plot.html">
+                    <div class="chart-placeholder" style="min-height:150px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="info-card" style="align-items:flex-start;">
+              <div class="info-card-header d-flex align-items-center gap-2">
+                <div class="icon-circle"><i class="bi bi-building" aria-hidden="true"></i></div>
+                <div>
+                  <div class="title">ETS1 i ETS2</div>
+                  <div class="desc">ETS1 obejmuje energetykę i przemysł; ETS2 rozszerza zakres o transport drogowy i budynki (od 2027 r.). Ich koszty wpływają na decyzje o paliwach i modernizacjach.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Szczegóły: CAPEX, OPEX i źródła (bez zmiany logiki) -->
+      <details class="mt-3" id="koszty-szczegoly">
+        <summary class="h6">Szczegóły: CAPEX, OPEX i źródła danych</summary>
+        <div class="mt-3">
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="border rounded p-3">
+                <p class="small text-muted mb-2">
+                  Pełna baza przyjętych parametrów znajduję się do pobrania w ramach sekcji Scenariusze.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="border rounded p-3 bg-light">
+                <h5 class="h6 mb-2">Źródła danych</h5>
+                <ul class="small text-muted mb-0">
+                  <li>Danish Energy Agency – Technology Data</li>
+                  <li>Ember Climate – Emissions &amp; Energy Costs</li>
+                  <li>International Energy Agency (IEA) – World Energy Outlook</li>
+                  <li>Projekt Krajowego Planu w dziedzinie Energii i Klimatu do 2030 r. z perspektywą do 2040 r.</li>
+                  <li>Szacunki na podstawie danych GUS z Rocznik Statystyczny Przemysłu 2023</li>
+                  <li>Opracowanie własne IDEA/NCBJ</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+    
+    <!-- Ograniczenia -->
+    <section class="section-card" id="ograniczenia">
+      <h2 class="h6">Ograniczenia</h2>
+      <p class="muted mb-2">
+        Ograniczenia to zdefiniowane limity dostępności paliw, dopuszczalne emisje oraz techniczne limity przyrostów mocy (min/max). Służą one do realistycznego odwzorowania warunków rynkowych, regulacyjnych i technicznych — wpływają na alokację paliw, opłacalność technologii i tempo rozbudowy mocy. Bazowo przyjmujemy, że maksymalny roczny przyrost mocy (dla technologii, dla których nie podano wartości) wynosi 5 GW.
+      </p>
+
+      <!-- Kafelki na górze sekcji (bez wykresów) -->
+      <div class="row g-3 mt-3">
+        <div class="col-md-6 col-lg-4">
+          <div class="info-card">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-fuel-pump-fill" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Dostępność paliw</div>
+<!--                <div class="desc">Dostępność paliw (stałe/gazowe/ciekłe). Szczegóły dostępne w sekcji szczegółów.</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted">Szczegóły dostępności paliw i ich ograniczeń wpływają na alokację w modelu.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="info-card">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-cloud-fill" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Ograniczenia emisyjne</div>
+<!--                <div class="desc">Cele emisyjne i limity CO₂ — wpływają na koszty i wybór paliw/technologii.</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted">Cele emisyjne oraz limity przyczyniają się do wyboru technologii niskoemisyjnych i kosztów systemowych.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="info-card">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-speedometer2" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Tempo przyrostu mocy</div>
+<!--                <div class="desc">Maksymalne tempo rozbudowy mocy (GW/rok). Domyślnie 5 GW, jeśli brak danych.</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted">Maksymalny roczny przyrost mocy przyjęty jako wartość domyślna ma wpływ na skalę wdrożeń.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="info-card">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-arrow-down-left-square" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Moce minimalne</div>
+<!--                <div class="desc">Wymogi minimalnej mocy dla jednostek — wpływ na stabilność i operacje.</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted">Wymogi minimalnej mocy są istotne dla zapewnienia stabilnej pracy systemu i minimalnych poziomów rezerwy.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="info-card">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-arrow-up-right-square" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Moce maksymalne</div>
+<!--                <div class="desc">Górne limity mocy dla technologii — mogą ograniczać skalę instalacji.</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted">Górne limity definiują maksymalny rozmiar instalacji dla danej technologii w modelu.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="info-card">
+            <div class="info-card-header d-flex align-items-center gap-2">
+              <div class="icon-circle"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></div>
+              <div>
+                <div class="title">Ścieżki rozwoju mocy</div>
+<!--                <div class="desc">Harmonogramy wdrożeń i planowane ścieżki rozwoju mocy. Szczegóły w sekcji szczegółów.</div>-->
+              </div>
+            </div>
+            <div>
+              <div class="small-muted">Ścieżki rozwoju mocy przedstawiają planowane tempo wdrożeń i priorytety technologiczne.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Szczegóły z wykresami i opisami wpływu na model -->
+      <div class="lazy-load" data-url="plots/constraints_section.html">
+        <div class="chart-placeholder" style="min-height:400px;"></div>
+      </div>
+
+      <div class="alert alert-warning small mt-3">Uwaga: domyślne i zdefiniowane ograniczenia wpływają na wyniki modelu — ograniczają alokację paliw, tempo rozbudowy mocy oraz koszty emisji. Są one kluczowe do realistycznych scenariuszy planistycznych.</div>
+    </section>
+    <footer class="text-center muted small mt-3 mb-5">Obserwatorium Transformacji Energetycznej (OTE) — dokument ramowy założeń scenariuszy. Plik wygenerowany statycznie.</footer>
+  </div>
+</body>
+<script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+<!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>-->
+<script src="/reports/assets__hidden/bootstrap/js/bootstrap.bundle.min.js"></script>
+</html>

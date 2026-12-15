@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pl">
+{% from "__utils.j2" import render_tab_view %}
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Raport okeresowy Zefir dla Polski</title>
+
+  <link href="/reports/assets__hidden/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/reports/assets__hidden/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/reports/assets__hidden/base_style.css" rel="stylesheet">
+  <script src="scripts.js"></script>
+</head>
+<body>
+  <div class="container-xl mt-4">
+    <header class="d-flex align-items-center justify-content-between mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <div class="logo-placeholder">
+          <img src="/reports/assets__hidden/images/Zefir-logo.png" alt="Logo Zefir">
+        </div>
+        <div>
+          <h1 class="h5 mb-0">Raport scenariusza</h1>
+          <div class="muted small">Raport okeresowy Zefir dla Polski.</div>
+        </div>
+      </div>
+      <div class="text-end muted small">Wersja: 1.0 · Data: {{ date_today() }}</div>
+    </header>
+
+    <section class="section-card">
+      <p>
+        Transformacja energetyczna stanowi jedno z kluczowych wyzwań współczesnych polityk gospodarczych i klimatycznych.
+        Zarówno na poziomie europejskim, jak i krajowym, proces ten wymaga systematycznego podejścia, koordynacji międzyinstytucjonalnej
+        oraz dostępu do wiarygodnych i aktualnych danych.
+      </p>
+      <p>
+        W Polsce główne ramy instytucjonalne tej transformacji wyznaczają dokumenty takie jak
+        <strong>Krajowy Plan w dziedzinie Energii i Klimatu (KPEiK)</strong> oraz
+        <strong>Polityka Energetyczna Polski (PEP)</strong>, które są aktualizowane w cyklach pięcioletnich lub dziesięcioletnich.
+        Dynamika zmian technologicznych, społecznych i regulacyjnych sprawia jednak, że dokumenty te szybko się dezaktualizują,
+        a podejmowanie decyzji wymaga coraz bardziej zaawansowanych narzędzi analitycznych.
+      </p>
+      <p>
+        W odpowiedzi na tę potrzebę powstało narzędzie <strong>„Zefir dla Polski”</strong>, opracowane w ramach projektu
+        <em>Obserwatorium Transformacji Energetycznej</em>. Jego celem jest dostarczanie decydentom narzędzia do prowadzenia analiz
+        scenariuszowych wspierających planowanie transformacji energetycznej w sposób przejrzysty, adaptacyjny i zgodny z aktualnymi
+        wyzwaniami rynku energii.
+      </p>
+      <p>
+        Zefir umożliwia modelowanie systemów energetycznych z uwzględnieniem zarówno technologii scentralizowanych, jak i rozproszonych,
+        oraz lokalnych ograniczeń infrastrukturalnych. Dzięki zastosowaniu tzw. <strong>lokalnych koszyków technologicznych (LKT)</strong>,
+        narzędzie umożliwia oddzielenie sposobów zaspokajania potrzeb różnych grup odbiorców – co istotnie zwiększa realizm analizy
+        i pozwala uniknąć uproszczeń charakterystycznych dla wielu istniejących narzędzi modelarskich.
+      </p>
+      <p>
+        Raport, który oddajemy do Państwa dyspozycji, stanowi przykład zastosowania narzędzia <strong>„Zefir dla Polski”</strong>
+        do analizy transformacji energetycznej w wybranym scenariuszu. Przedstawia on m.in. zmiany w strukturze
+        <strong>mocy zainstalowanej</strong>, <strong>generacji rocznej</strong>, <strong>zużycia paliw</strong> oraz
+        <strong>emisji</strong> w perspektywie 25 lat. Wykorzystane wizualizacje pozwalają na szybkie porównanie alternatywnych
+        ścieżek transformacji oraz ocenę wpływu przyjętych założeń politycznych, ekonomicznych i technologicznych.
+      </p>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h6 mb-3"><i class="bi bi-graph-up-arrow me-2"></i> Zapotrzebowanie</h2>
+      <div class="row g-3">
+        <div class="col-xl-4">
+          <div class="border rounded p-3 h-100">
+            <p>
+              W ramach scenariusza przedstawiono prognozowane zmiany w zapotrzebowaniu na energię w różnych sektorach. Dane obejmują zarówno energię elektryczną, jak i ciepło, uwzględniając rosnącą elektryfikację.
+            </p>
+            <p>
+              Analiza uwzględnia rozwój nowych technologii, takich jak <strong>produkcja zielonego wodoru</strong>, <strong>ładowanie pojazdów elektrycznych</strong> czy <strong>magazynowanie energii</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-xl-8">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-start mb-2">
+              <div>
+                <div class="fw-semibold">Wykres zapotrzebowania na energię</div>
+                <div class="small text-muted">Interaktywny wykres przedstawiający zapotrzebowanie z podziałem na kategorie</div>
+              </div>
+            </div>
+
+            <div class="lazy-load" data-url="plots/demand.html">
+              <div class="chart-placeholder" style="min-height:360px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h6 mb-3"><i class="bi bi-lightning-charge me-2"></i> Moc zainstalowana – miks źródeł</h2>
+      <div class="row g-3">
+        <div class="col-xl-4">
+          <div class="border rounded p-3 h-100">
+            <p>
+              Poniżej przedstawiono prognozowaną ewolucję mocy zainstalowanej w systemie energetycznym Polski do 2050 roku, z uwzględnieniem źródeł odnawialnych, konwencjonalnych oraz magazynów energii.
+            </p>
+            <p>
+              Wzrost mocy zainstalowanej <strong>OZE</strong> stanowi fundament transformacji energetycznej, a równolegle rozwijana jest infrastruktura elastyczności – w tym <strong>magazyny energii</strong> oraz <strong>rozproszone źródła lokalne</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-xl-8">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-start mb-2">
+              <div>
+                <div class="fw-semibold">Struktura mocy zainstalowanej</div>
+                <div class="small text-muted">Interaktywny wykres przedstawiający ewolucję źródeł wytwórczych</div>
+              </div>
+            </div>
+
+            <div class="lazy-load" data-url="plots/installed_capacity.html">
+              <div class="chart-placeholder" style="min-height:360px"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h6 mb-3"><i class="bi bi-activity me-2"></i> Generacja energii</h2>
+      <div class="row g-3">
+        <div class="col-xl-4">
+          <div class="border rounded p-3 h-100">
+            <p>
+              Niniejszy scenariusz przedstawia przewidywaną strukturę generacji energii do 2050 roku, z podziałem na technologie oraz typy systemów – <strong>centralne</strong> i <strong>lokalne</strong>. Obserwujemy systematyczny wzrost udziału <strong>odnawialnych źródeł energii (OZE)</strong>, co znajduje odzwierciedlenie zarówno w systemie elektroenergetycznym, jak i ciepłowniczym.
+            </p>
+            <p>
+              Znaczący udział OZE w produkcji energii skutkuje również wzrostem wolumenu <strong>energii niewykorzystanej (curtailment)</strong>, szczególnie w okresach nadprodukcji. Efektywna integracja tych źródeł wymaga inwestycji w elastyczność systemu – <strong>magazyny energii</strong>, zarządzanie popytem i rozwój sieci.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-xl-8">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-start mb-2">
+              <div>
+                <div class="fw-semibold">Struktura produkcji energii</div>
+                <div class="small text-muted">Interaktywny wykres przedstawiający wolumen wyprodukowanej energii wg technologii</div>
+              </div>
+            </div>
+
+            <div class="lazy-load" data-url="plots/yearly_generation.html">
+              <div class="chart-placeholder" style="min-height:360px"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h6 mb-3"><i class="bi bi-fire me-2"></i> Zużycie paliw</h2>
+      <div class="row g-3">
+        <div class="col-xl-4">
+          <div class="border rounded p-3 h-100">
+            <p>
+              Wykres prezentuje prognozowane <strong>zużycie paliw</strong> w ujęciu rocznym. Scenariusz zakłada stopniową zmianę struktury miksu paliwowego, wynikającą z konieczności redukcji emisji.
+            </p>
+            <p>
+              Widoczny jest trend odchodzenia od paliw stałych (węgiel) na rzecz paliw przejściowych (gaz ziemny) oraz rosnąca rola <strong>biomasy</strong> i paliw przyszłości, takich jak <strong>wodór</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-xl-8">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-start mb-2">
+              <div>
+                <div class="fw-semibold">Struktura zużycia paliw</div>
+                <div class="small text-muted">Interaktywny wykres przedstawiający wolumen zużycia surowców energetycznych</div>
+              </div>
+            </div>
+
+            <div class="lazy-load" data-url="plots/fuels.html">
+              <div class="chart-placeholder" style="min-height:360px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h6 mb-3"><i class="bi bi-cloud-haze me-2"></i> Emisje gazów cieplarnianych</h2>
+      <div class="row g-3">
+        <div class="col-xl-4">
+          <div class="border rounded p-3 h-100">
+            <p>
+              Wykres obrazuje tempo redukcji <strong>emisji gazów cieplarnianych</strong> w poszczególnych sektorach gospodarki. Scenariusz zakłada konsekwentne dążenie do celów klimatycznych i głęboką dekarbonizację.
+            </p>
+            <p>
+              Kluczowym czynnikiem spadku emisji jest transformacja sektora elektroenergetycznego oraz ciepłownictwa, a w późniejszym okresie również transportu i przemysłu, co przybliża system do osiągnięcia <strong>neutralności klimatycznej</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-xl-8">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-start mb-2">
+              <div>
+                <div class="fw-semibold">Ścieżka dekarbonizacji</div>
+                <div class="small text-muted">Interaktywny wykres przedstawiający prognozę emisji ekwiwalentu CO₂</div>
+              </div>
+            </div>
+
+            <div class="lazy-load" data-url="plots/emissions.html">
+              <div class="chart-placeholder" style="min-height:360px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="h6 mb-3"><i class="bi bi-cash-coin me-2"></i> Koszty systemowe transformacji energetycznej</h2>
+      <div class="row g-3">
+        <div class="col-xl-4">
+          <div class="border rounded p-3 h-100">
+            <p>
+              Sekcja prezentuje łączne koszty funkcjonowania systemu energetycznego. Transformacja energetyczna wiąże się z początkowym wzrostem nakładów inwestycyjnych (<strong>CAPEX</strong>) na nowe technologie bezemisyjne oraz infrastrukturę sieciową.
+            </p>
+            <p>
+              W dłuższym horyzoncie czasowym inwestycje te pozwalają na stabilizację lub obniżenie kosztów operacyjnych i paliwowych (<strong>OPEX</strong>) oraz uniknięcie wysokich opłat za <strong>emisje CO₂</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-xl-8">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-start mb-2">
+              <div>
+                <div class="fw-semibold">Struktura kosztów systemu</div>
+                <div class="small text-muted">Interaktywny wykres przedstawiający nakłady inwestycyjne i koszty operacyjne</div>
+              </div>
+            </div>
+
+            <div class="lazy-load" data-url="plots/costs.html">
+              <div class="chart-placeholder" style="min-height:360px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+  <script src="/reports/assets__hidden/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<section id="costs">
+  <h2 class="mb-4">
+    <i class="bi bi-cash-stack text-success me-2"></i>
+    Koszty systemowe transformacji energetycznej
+  </h2>
+
+  <p>
+    Poniższy wykres przedstawia całkowite roczne koszty funkcjonowania i rozwoju systemu energetycznego do 2050 roku, z podziałem na główne komponenty finansowe. Ujęto zarówno nakłady inwestycyjne, jak i koszty operacyjne oraz związane z emisjami i paliwami.
+  </p>
+
+  <ul>
+    <li><strong>Capex (Capital Expenditures)</strong> – nakłady inwestycyjne na budowę nowych jednostek wytwórczych, magazynów energii, sieci i infrastruktury wspierającej.</li>
+    <li><strong>Opex (Operational Expenditures)</strong> – koszty operacyjne i utrzymaniowe istniejących instalacji, w tym serwis, konserwacja oraz koszty pracy.</li>
+    <li><strong>Emisje</strong> – koszty związane z emisją gazów cieplarnianych, np. zakup uprawnień do emisji CO₂ (EU ETS).</li>
+    <li><strong>Paliwa</strong> – wydatki na zakup paliw konwencjonalnych (węgiel, gaz, biomasa) wykorzystywanych w procesach spalania.</li>
+    <li><strong>Sieci (Transmission)</strong> – koszty rozbudowy i modernizacji infrastruktury przesyłowej oraz dystrybucyjnej, niezbędnej do integracji nowych źródeł i zapewnienia bezpieczeństwa dostaw.</li>
+  </ul>
+
+  <p>
+    <em>W 2024 roku całkowite roczne koszty systemowe wynosiły około <!-- PLACEHOLDER: koszty 2024, np. 45 mld zł -->, podczas gdy w 2050 roku wzrosły/spadły do około <!-- PLACEHOLDER: koszty 2050 -->.</em>
+  </p>
+
+  <div class="chart-container mt-4">
+    <!-- Tu osadzony zostanie wykres kosztów -->
+    {{ cost_data | safe }}
+  </div>
+</section>

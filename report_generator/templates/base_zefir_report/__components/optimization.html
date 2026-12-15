@@ -1,0 +1,157 @@
+<div class="row g-3 mb-4">
+  {% if optimization is none %}
+    <div class="col-12">
+      <div class="alert alert-danger" role="alert">
+        <strong>Błąd:</strong> Nie udało się pobrać logów optymalizacji.
+        <br>
+        Analiza logów optymalizacji, jest dostępna tylko dla modeli optymalizacyjnych, które zostały rozwiązane przy użyciu Gurobi.
+        Upewnij się, że model został rozwiązany z użyciem Gurobi i że logi zostały poprawnie zapisane.
+        Jeśli problem pojaia się pomimo odpowiednego solvera, może to oznaczać, że nie zostało znalezione rozwiązanie optymalne lub wystąpił błąd podczas rozwiązywania modelu.
+        Sprawdź logi solvera, aby uzyskać więcej informacji na temat problemu.
+      </div>
+    </div>
+  {% else %}
+  <div class="col-md-4">
+    <div class="card card-modern h-100" style="background:linear-gradient(135deg,#28a745ff,#71d88cff);color:#fff;">
+      <div class="card-title" style="color:#fff;">
+        Wynik Końcowy
+      </div>
+      <div class="card-body">
+        <h2 class="m-0">
+          {{ ('{:.2f}'.format(optimization.optimal_objective).replace(',', ' ')) }}
+        </h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card card-modern h-100" style="background:linear-gradient(135deg,#0066CCFF,#4bb6ff);color:#fff;">
+      <div class="card-title" style="color:#fff;">
+        Czas Obliczeń
+      </div>
+      <div class="card-body">
+        <h4 class="m-0">
+          {% set mins = (optimization.solve_time_s // 60) %}
+          {% set secs = (optimization.solve_time_s % 60) %}
+          {{ mins }}m {{ secs | round(1) }}s
+        </h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Liczba Iteracji
+      </div>
+      <div class="card-body">
+        <h4 class="m-0">{{ optimization.iterations }}</h4>
+        <small class="text-muted">Barrier Iterations</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main: Convergence chart + Presolve stats -->
+  <div class="col-lg-8">
+    <div class="card card-modern h-100">
+      <div class="card-title">Zbieżność (Convergence History)</div>
+      <div class="card-body">
+        {{ optimization.convergence | safe }}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card card-modern h-100">
+      <div class="card-title">Redukcja Modelu (Presolve Stats)</div>
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="form-label">Kompresja Wierszy</label>
+          <div class="d-flex align-items-center">
+            {% set presolve_pct = ((1 - (optimization.presolved_rows / optimization.rows_original)) * 100) if (optimization.rows_original and optimization.rows_original > 0) else 0 %}
+            <div style="flex:1">
+              <div class="progress" role="progressbar" aria-valuenow="{{ presolve_pct | round(1) }}" aria-valuemin="0" aria-valuemax="100" style="height: 25px;">
+                <div class="progress-bar text-bg-success" style="width: {{ presolve_pct | round(1) }}%">{{ presolve_pct | round(1) }}%</div>
+              </div>
+            </div>
+            <div class="ps-3">
+              <h3 class="m-0">{{ presolve_pct | round(1) }}%</h3>
+              <small class="text-muted">Kompresja: 1 - presolved_rows / rows_original</small>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label">Porównanie Rozmiaru</label>
+          {{ optimization.presolve_stats | safe }}
+          <small class="text-muted">Słupki na skali logarytmicznej (rows / presolved_rows oraz cols / presolved_cols).</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Numerical Health -->
+  <div class="col-12">
+    <div class="card card-modern">
+      <div class="card-title">Zdrowie Numeryczne (Numerical Health)</div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered mb-0">
+            <thead>
+              <tr>
+                <th>Parametr</th>
+                <th>Min</th>
+                <th>Max</th>
+                <th>Diff</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Matrix Range {% if (optimization.matrix_range.max / optimization.matrix_range.min) > 1e10 %}<span title="Wysoki stosunek max/min - monitorować stabilność">⚠️</span>{% endif %}</td>
+                <td>{{ "%.1e" | format(optimization.matrix_range.min) }}</td>
+                <td>{{ "%.1e" | format(optimization.matrix_range.max) }}</td>
+                <td>{{ ("%.1e" | format((optimization.matrix_range.max / optimization.matrix_range.min))) if (optimization.matrix_range.min and optimization.matrix_range.min > 0) else 'N/A' }}</td>
+              </tr>
+              <tr>
+                <td>Objective Range</td>
+                <td>{{ "%.1e" | format(optimization.objective_range.min) }}</td>
+                <td>{{ "%.1e" | format(optimization.objective_range.max) }}</td>
+                <td>{{ ("%.1e" | format((optimization.objective_range.max / optimization.objective_range.min))) if (optimization.objective_range.min and optimization.objective_range.min > 0) else 'N/A' }}</td>
+              </tr>
+              <tr>
+                <td>RHS Range</td>
+                <td>{{ "%.1e" | format(optimization.rhs_range.min) }}</td>
+                <td>{{ "%.1e" | format(optimization.rhs_range.max) }}</td>
+                <td>{{ ("%.1e" | format((optimization.rhs_range.max / optimization.rhs_range.min))) if (optimization.rhs_range.min and optimization.rhs_range.min > 0) else 'N/A' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Infrastructure footer -->
+  <div class="col-12">
+    <div class="card card-modern">
+      <div class="card-title">Infrastruktura</div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <p class="mb-1"><strong>Procesor:</strong> {{ optimization.cpu_model }}</p>
+            <p class="mb-1"><strong>Wątki:</strong> Użyte wątki: {{ optimization.threads_used }} z {{ optimization.logical_processors }} dostępnych</p>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Obciążenie wątków</label>
+            {% set pct = (optimization.threads_used / optimization.logical_processors) * 100 if optimization.logical_processors and optimization.logical_processors > 0 %}
+            <div class="progress" role="progressbar" aria-valuenow="{{ pct | round(1) }}" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: {{ pct | round(1) }}%">{{ pct | round(1) }}%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+

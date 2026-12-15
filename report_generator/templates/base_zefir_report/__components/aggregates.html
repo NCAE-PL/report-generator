@@ -1,0 +1,69 @@
+
+
+<div class="row g-3 align-items-stretch">
+  <div class="col-xl-4 col-lg-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Budynki jednorodzinne
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Zestawienie udziału procentowego technologii wytwórczych oraz standardów energetycznych w zasobach budownictwa jednorodzinnego. Wykres umożliwia śledzenie kierunków transformacji systemów ogrzewania oraz analizę tempa adaptacji nowych rozwiązań technologicznych w tym segmencie w miarę upływu lat.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ fractions.B2 | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-lg-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Budynki wielorodzinne
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Prezentacja struktury rozwiązań grzewczych stosowanych w budynkach wielorodzinnych. Wizualizacja pozwala na monitorowanie zmian w sposobie zasilania obiektów zbiorowego zamieszkania oraz ocenę relacji pomiędzy źródłami indywidualnymi, a systemowymi w ramach przyjętego scenariusza.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ fractions.B5 | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-lg-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Budynki biurowe
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Analiza ewolucji miksu technologicznego w segmencie obiektów biurowych. Wykres obrazuje procesy wymiany źródeł ciepła i chłodu oraz pozwala na identyfikację dominujących standardów technicznych, które kształtują charakterystykę energetyczną budynków komercyjnych w kolejnych dekadach.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ fractions.B8 | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-lg-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Budynki handlowo-usługowe
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Zestawienie technologii energetycznych wykorzystywanych w sektorze handlu i usług. Pozwala na obserwację procesów dostosowawczych infrastruktury obiektów komercyjnych do założeń optymalizacyjnych oraz śledzenie zmian w strukturze urządzeń grzewczych dedykowanych dla tej specyficznej grupy odbiorców.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ fractions.B6 | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-lg-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Pozostałe budynki
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Monitorowanie struktury rozwiązań energetycznych w grupach obiektów o zróżnicowanym przeznaczeniu, niezaklasyfikowanych do głównych kategorii rynkowych. Wizualizacja umożliwia wgląd w tempo oraz kierunek zmian technologicznych w szerokim spektrum budownictwa pozostałego.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ fractions.POZOSTALE | safe }}
+      </div>
+    </div>
+  </div>
+</div>

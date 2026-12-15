@@ -1,0 +1,86 @@
+<div class="card card-modern shadow-sm border-0 mb-5" id="instrukcja-analizy" style="background-color: #ffffff;">
+  <div class="card-body p-4 p-md-5">
+
+    <div class="mb-5">
+      <h2 class="fw-bold mb-3" style="color: #2c3e50;">Instrukcja analizy wyników optymalizacji</h2>
+      <p class="text-muted" style="font-size: 1.1rem; max-width: 900px;">
+        Poniższy przewodnik prezentuje rekomendowaną metodykę interpretacji danych z dashboardu.
+        Kolejne kroki analityczne pozwalają na weryfikację wykonalności technicznej, opłacalności ekonomicznej oraz zgodności środowiskowej wygenerowanego scenariusza transformacji energetycznej.
+      </p>
+    </div>
+
+    <div class="row border-bottom pb-4 mb-4">
+      <div class="col-md-4 col-lg-3 mb-3 mb-md-0">
+        <h4 class="fw-bold text-accent">1. Analiza Finansowa</h4>
+        <span class="badge bg-light text-secondary border mt-1 px-2 py-1">Zakładka: Koszty</span>
+      </div>
+      <div class="col-md-8 col-lg-9">
+        <p class="mb-3">Ocena budżetu systemowego w zadanym horyzoncie czasowym. Weryfikacja opiera się na analizie struktury wydatków oraz dynamiki zmian nakładów inwestycyjnych względem kosztów zmiennych.</p>
+        <ul class="text-muted" style="line-height: 1.6;">
+          <li class="mb-2"><strong>Rozkład kosztów skumulowanych:</strong> Pozwala zidentyfikować, czy dany scenariusz jest kapitałochłonny (dominacja CAPEX), czy obciążony wysokimi kosztami eksploatacyjnymi i surowcowymi (dominacja OPEX i kosztów paliw).</li>
+          <li class="mb-2"><strong>Zmienność w czasie:</strong> Oczekiwana ścieżka transformacji zazwyczaj charakteryzuje się spadkiem kosztów paliw i opłat za emisje kosztem zwiększenia nakładów inwestycyjnych czy operacyjnych</li>
+          <li><strong>Struktura technologiczna:</strong> Identyfikacja kluczowych rozwiązań generujących największe obciążenia. Pozwala to wskazać, które technologie wymagają najgłębszej analizy pod kątem optymalizacji wydatków.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row border-bottom pb-4 mb-4">
+      <div class="col-md-4 col-lg-3 mb-3 mb-md-0">
+        <h4 class="fw-bold text-accent">2. Bilans Mocy i Generacji</h4>
+        <span class="badge bg-light text-secondary border mt-1 px-2 py-1">Zakładki: Energia el. / Ciepło</span>
+      </div>
+      <div class="col-md-8 col-lg-9">
+        <p class="mb-3">Weryfikacja wystarczalności zasobów wytwórczych do pokrycia prognozowanego zapotrzebowania, z uwzględnieniem podziału na infrastrukturę centralną i rozproszoną.</p>
+        <ul class="text-muted" style="line-height: 1.6;">
+          <li class="mb-2"><strong>Moc zainstalowana vs Zapotrzebowanie:</strong> Porównanie potencjału wytwórczego z profilem popytu. Zbyt niska moc może skutkować niedoborami (energia niedostarczona), natomiast drastyczny przerost mocy wskazuje na przewymiarowanie systemu.</li>
+          <li class="mb-2"><strong>Decentralizacja systemu:</strong> Obserwacja trendów w zakresie przesuwania generacji ze źródeł wielkoskalowych (centralnych) w kierunku instalacji prosumenckich i lokalnych.</li>
+          <li><strong>Współczynnik wykorzystania mocy:</strong> Zestawienie faktycznej generacji z mocą zainstalowaną. Zróżnicowanie tych wartości obrazuje m.in. specyfikę źródeł odnawialnych (OZE), których nominalna moc zainstalowana jest często znacznie wyższa od realnej, ciągłej produkcji rocznej.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row border-bottom pb-4 mb-4">
+      <div class="col-md-4 col-lg-3 mb-3 mb-md-0">
+        <h4 class="fw-bold text-accent">3. Transformacja Odbiorców</h4>
+        <span class="badge bg-light text-secondary border mt-1 px-2 py-1">Zakładka: Koszyki</span>
+      </div>
+      <div class="col-md-8 col-lg-9">
+        <p class="mb-3">Szczegółowa analiza ścieżki technologicznej na poziomie użytkowników końcowych (budynków). Obrazuje, w jaki sposób optymalizacja makroekonomiczna przekłada się na konkretne rozwiązania instalacyjne.</p>
+        <ul class="text-muted" style="line-height: 1.6;">
+          <li class="mb-2"><strong>Dynamika wymiany źródeł:</strong> Monitorowanie tempa wycofywania konwencjonalnych systemów grzewczych (np. kotłów węglowych i gazowych) na rzecz rozwiązań niskoemisyjnych (np. pompy ciepła, ogrzewanie elektryczne).</li>
+          <li class="mb-2"><strong>Specyfika segmentów:</strong> Analiza różnic między sektorami. Budownictwo jednorodzinne często wykazuje szybszą adaptację rozwiązań indywidualnych (PV + pompa ciepła), podczas gdy w budynkach wielorodzinnych i biurowych kluczowe staje się przyłączenie do zmodernizowanej sieci ciepłowniczej.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row border-bottom pb-4 mb-4">
+      <div class="col-md-4 col-lg-3 mb-3 mb-md-0">
+        <h4 class="fw-bold text-accent">4. Surowce i Emisje</h4>
+        <span class="badge bg-light text-secondary border mt-1 px-2 py-1">Zakładka: Paliwa i Emisje</span>
+      </div>
+      <div class="col-md-8 col-lg-9">
+        <p class="mb-3">Ocena wpływu środowiskowego scenariusza oraz analizy uzależnienia systemu energetycznego od zewnętrznych nośników energii.</p>
+        <ul class="text-muted" style="line-height: 1.6;">
+          <li class="mb-2"><strong>Trajektoria zużycia paliw:</strong> Śledzenie krzywej schodzenia z wykorzystania paliw kopalnych (węgiel, gaz ziemny, olej opałowy) na rzecz paliw alternatywnych jak biometan w horyzoncie długoterminowym.</li>
+          <li class="mb-2"><strong>Zgodność z celami klimatycznymi:</strong> Analiza krzywych emisji zanieczyszczeń CO2. Wykresy te dokumentują termin osiągnięcia potencjalnej neutralności klimatycznej oraz redukcji emisji w poszczególnych latach, co jest kluczowe dla oceny zgodności scenariusza z założeniami polityki klimatycznej.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 col-lg-3 mb-3 mb-md-0">
+        <h4 class="fw-bold text-accent">5. Weryfikacja Stabilności</h4>
+        <span class="badge bg-light text-secondary border mt-1 px-2 py-1">Zakładka: Wykresy godzinowe</span>
+      </div>
+      <div class="col-md-8 col-lg-9">
+        <p class="mb-3">Mikroanaliza techniczna pracy systemu. Stanowi ostateczny sprawdzian odporności zoptymalizowanego miksu na skrajne wahania zapotrzebowania oraz warunków pogodowych (tzw. <em>stress-test</em> systemu).</p>
+        <ul class="text-muted" style="line-height: 1.6;">
+          <li class="mb-2"><strong>Mechanizm bilansowania:</strong> Weryfikacja poprawności współpracy źródeł wytwórczych, jednostek dyspozycyjnych i magazynów w wybranych godzinach roku. Analiza obejmuje rozpoznanie, jak system radzi sobie ze szczytami obciążenia zimowego i letniego.</li>
+          <li class="mb-2"><strong>Ocena elastyczności (Magazynowanie):</strong> Obserwacja cykli ładowania i rozładowywania magazynów (bateryjnych, wodnych, cieplnych). Właściwie zwymiarowany system charakteryzuje się magazynowaniem nadwyżek (dump) z OZE w dolinach zapotrzebowania i oddawaniem ich w momentach szczytowych.</li>
+          <li><strong>Identyfikacja punktów krytycznych:</strong> Obecność znaczących wolumenów "energii niedostarczonej" na wykresach docelowych sygnalizuje potencjalne braki w zainstalowanej mocy dyspozycyjnej lub niewystarczającą pojemność magazynów, co może wymagać rekonfiguracji założeń scenariusza.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>

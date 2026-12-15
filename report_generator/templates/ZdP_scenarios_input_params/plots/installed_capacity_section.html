@@ -1,0 +1,123 @@
+{% from "__utils.j2" import render_tab_view %}
+
+<h2 class="h6">Moce bazowe</h2>
+
+<!-- Kompaktowy nagłówek i szybkie wytyczne (widoczne) -->
+<div class="d-flex align-items-start justify-content-between mb-3 gap-3">
+  <div class="me-3" style="flex:1 1 66%">
+    <p class="muted mb-1">Wykresy i kluczowe wskaźniki przedstawiają centralne moce zainstalowane dla całego kraju (wartości w GW). Lokalnych instalacji (małe PV, lokalne źródła ciepła) nie uwzględniono.</p>
+  </div>
+  <div style="flex:0 0 32%">
+    <div class="small muted text-end"> Jednostki: GW (moce), GWh (pojemność)</div>
+  </div>
+</div>
+
+<!-- GŁÓWNY GRID: wykres po lewej, kluczowe liczby po prawej -->
+<div class="row g-3 align-items-start">
+  <div class="col-xl-8 col-lg-7 col-md-7">
+    <div class="section-card p-3 h-100">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h3 class="h6 mb-0">Rozkład mocy zainstalowanej</h3>
+        <div class="muted small">Interaktywny wykres</div>
+      </div>
+      <!-- miejsce na główny wykres (sunburst lub inny) -->
+      <div class="chart-placeholder" style="min-height:300px;">
+        {{ installed_power_plot | safe }}
+      </div>
+
+      <!-- szybkie kluczowe wykresy pomocnicze (opcjonalne) -->
+      <div class="row g-2 mt-3">
+        <div class="col-sm-6">
+          <div class="border rounded p-2 h-100">
+            <div class="muted small">Suma mocy (centralne)</div>
+            <div class="fw-bold">
+              {{ tot_installed_power|round(2) }} GW
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="border rounded p-2 h-100">
+            <div class="muted small">Pojemność magazynów</div>
+            <div class="fw-bold">
+              {{ tot_installed_capacity|round(0) }} GWh
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4 col-lg-5 col-md-5">
+    <div class="d-flex flex-column gap-3">
+      <div class="border rounded p-3">
+        <div class="muted small">Łączna moc zainstalowana w KSE</div>
+        <div class="h5 mt-1 mb-0">
+          {{ tot_kse_installed_power|round(2) }} GW
+        </div>
+        <small class="muted">(centralne jednostki)</small>
+      </div>
+
+      <div class="border rounded p-3">
+        <div class="muted small">Dostępna moc dyspozycyjna</div>
+        <div class="h5 mt-1 mb-0">
+          {{ tot_kse_dispatchable_power|round(2) }} GW
+        </div>
+        <small class="muted">(przybliżona wartość)</small>
+      </div>
+
+      <!-- NOWY KAFEL Z WYKRESEM MAGAZYNÓW -->
+      <div class="border rounded p-3">
+        <div class="muted small">Wielkości magazynujące</div>
+        <div class="mb-2">
+          {{ installed_capacity_plot | safe }}
+        </div>
+      </div>
+
+      <details class="mt-2">
+        <summary class="muted small" style="cursor:pointer">Pokaż dodatkowe szczegóły</summary>
+        <div class="mt-2 muted small">
+          <p class="mb-1"><strong>Skrót:</strong> Podstawowe wartości i wykresy prezentują centralne zasoby systemowe. Szczegóły, definicje oraz pełna tabela dostępne są poniżej.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<!-- Rozwinięte szczegóły i pełne tabele ukryte w sekcji details -->
+<details class="mt-3" id="moce-bazowe-details">
+  <summary class="h6">Szczegóły: definicje, kategorie, źródła i pełne zestawienia</summary>
+  <div class="mt-3">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h4 class="h6">Definicje i metodologia</h4>
+        <ul class="muted small mb-3">
+          <li><strong>Moc zainstalowana</strong> — rozumiana jako moc znamionowa, czyli maksymalna moc oddawana przez jednostkę wytwórczą lub magazynującą zgodnie z dokumentacją techniczną.</li>
+          <li>Wszystkie moce podano w <strong>GW</strong> (gigawatach), a pojemności magazynów w <strong>GWh</strong> (gigawatogodzinach). Nie stosowano przeliczeń jednostek — prezentowane są wartości oryginalne.</li>
+          <li>Prezentowane dane dotyczą wyłącznie <strong>centralnych jednostek systemowych</strong>. <span class="text-danger">Nie obejmują lokalnych instalacji</span> (np. małe PV, lokalne źródła ciepła, rozproszone magazyny).</li>
+        </ul>
+
+        <h4 class="h6 mt-4">Kategorie technologiczne</h4>
+        <ul class="muted small mb-3">
+          <li><strong>Kategoria Elektryczne</strong> — obejmuje jednostki produkujące energię elektryczną na potrzeby KSE (Krajowego Systemu Elektroenergetycznego), np. elektrownie zawodowe, farmy wiatrowe, farmy PV, elektrownie wodne. <br><span class="text-danger">Nie obejmuje</span> lokalnych instalacji prosumenckich, mikroinstalacji, ani źródeł wyspowych.</li>
+          <li><strong>Kategoria Cieplne</strong> — obejmuje centralne źródła ciepła systemowego, np. ciepłownie miejskie, elektrociepłownie w części cieplnej, duże kotłownie przemysłowe. <br><span class="text-danger">Nie obejmuje</span> lokalnych kotłowni, domowych źródeł ciepła, instalacji indywidualnych.</li>
+          <li><strong>Kategoria Kogeneracyjne</strong> — obejmuje jednostki wytwarzające jednocześnie energię elektryczną i ciepło (kogeneracja), np. elektrociepłownie zawodowe, przemysłowe. <br><span class="text-danger">Nie obejmuje</span> małych lokalnych układów kogeneracyjnych, mikro-CHP.</li>
+        </ul>
+
+        <div class="mt-3 border-start ps-3">
+          <p class="muted mb-1"><strong>Źródła danych i weryfikacja</strong></p>
+          <ul class="muted small mb-1">
+            <li>ENTSO‑E Transparency — <a href="https://iop-transparency.entsoe.eu/generation/installed/perType?appState=%7B%22sa%22%3A%5B%22CTY%7C10YPL-AREA-----S%22%5D%2C%22st%22%3A%22CTY%22%2C%22mm%22%3Atrue%2C%22ma%22%3Afalse%2C%22sp%22%3A%22HALF%22%2C%22dt%22%3A%22CHART%22%2C%22df%22%3A%5B%222024%22%2C%222024%22%5D%2C%22tz%22%3A%22CET%22%7D" target="_blank" rel="noopener">link</a></li>
+            <li>ARE — Agencja Rynku Energii: <a href="https://www.are.waw.pl/badania-statystyczne/wynikowe-informacje-statystyczne" target="_blank" rel="noopener">wynikowe informacje statystyczne</a></li>
+          </ul>
+          <p class="muted small mb-0">Dane pochodzą m.in. z oficjalnych rejestrów operatorów systemów przesyłowych oraz z międzynarodowych i krajowych baz danych. Weryfikację wykonano przy użyciu platformy ENTSO‑E Transparency oraz statystyk ARE.</p>
+          <p class="muted small mb-0" style="margin-top:6px"><em>ENTSO‑E</em> to sieć operatorów przesyłowych w Europie; platforma Transparency dostarcza dane o generacji i mocach zainstalowanych.<br><em>ARE</em> (Agencja Rynku Energii) publikuje oficjalne statystyki dotyczące sektora energii w Polsce.</p>
+          <p class="muted small mt-2">Dane mogą nieznacznie odbiegać od rzeczywistości, ponieważ pochodzą z różnych źródeł i nie wszystkie informacje są dostępne lub w pełni porównywalne.</p>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <h4 class="h6">Tabela: Moce zainstalowane — pełne zestawienie</h4>
+        {{ render_tab_view(data_table) }}
+      </div>
+    </div>
+  </div>
+</details>

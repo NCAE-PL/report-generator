@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ params.city_name }} - {{ params.scenario_name }} - Raport Optymalizacji</title>
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+
+  <style>
+    :root{
+      --sidebar-width: 280px;
+      --sidebar-bg: linear-gradient(180deg,#ffffffEE,#f7fafc);
+      --accent: #0066cc;
+      --muted: #6c757d;
+      --card-radius: .8rem;
+      --glass: rgba(255,255,255,0.7);
+      --bs-emphasis-color: var(--muted);
+    }
+    .tooltip-inner {
+      max-width: 400px !important;
+    }
+
+    .text-accent{color: var(--accent) !important;}
+
+    html,body{height:100%;}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #f4f7fb;
+      color:#1f2937;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      height:100vh;
+      padding:1rem 0.6rem;
+      background: var(--sidebar-bg);
+      border-right: 1px solid rgba(31,41,55,0.06);
+      position:fixed;
+      top:0;left:0;overflow:auto;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .sidebar.collapsed{
+      transform: translateX(-100%);
+      box-shadow: none;
+    }
+
+    .brand{
+      padding: .6rem 1rem;display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;
+    }
+    .brand .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4bb6ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+    }
+    .brand h4{margin:0;font-size:1rem;}
+    .brand p{margin:0;font-size:.78rem;color:var(--muted)}
+
+    .nav-link{
+      color:#0f1724;display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;border-radius:.6rem;margin-bottom:.18rem;
+      transition: background .12s, transform .08s;
+    }
+    .nav-link:hover{background:rgba(0,102,204,0.06);transform:translateY(-1px)}
+    .nav-link i{font-size:1.06rem;color:var(--accent)}
+    .nav-link.active{background:rgba(0,102,204,0.12);font-weight:600}
+
+    /* Content area */
+    .content{
+      margin-left:var(--sidebar-width);padding:1.5rem;transition: margin-left .22s ease;
+    }
+    .content.fullwidth{margin-left:0}
+
+    /* Topbar */
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+    .search-input{max-width:420px}
+
+    /* Icon buttons */
+    .btn-icon{display:inline-flex;align-items:center;justify-content:center;border-radius:.5rem;border:1px solid rgba(0,0,0,0.06);padding:.35rem .45rem;background:white}
+    .btn-icon i{font-size:1.05rem}
+
+    .reveal-icon{display:none;cursor:pointer}
+    .reveal-icon.show{display:inline-flex}
+
+    /* Cards */
+    .card-modern{border:0;border-radius:var(--card-radius);box-shadow:0 6px 14px rgba(31,41,55,0.06);}
+    .card-modern .card-title{
+      margin:1rem;
+      font-size:1.05rem;
+      font-weight:600;
+      color: #0f1724; /* ciemny, neutralny kolor */
+      letter-spacing: 0.2px;
+      line-height:1.2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    /*.card-modern .info-tooltip{*/
+    /*  display:inline-flex;align-items:center;color:var(--muted);margin-left:0.4rem;cursor:pointer;*/
+    /*}*/
+
+    /* Responsive behaviour */
+    @media (max-width: 992px){
+      .sidebar{position:fixed;z-index:1045}
+      .content{margin-left:0}
+      .reveal-icon{display:inline-flex}
+    }
+
+  </style>
+</head>
+<body>
+
+  <aside id="sidebar" class="sidebar" aria-label="Panel boczny">
+    <div class="brand d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center" style="gap:.6rem">
+        <div class="logo">{{ params.scenario_short_name | safe }}</div>
+        <div>
+          <h4>{{ params.city_name | safe }}</h4>
+          <p>{{ params.scenario_name | safe }}</p>
+        </div>
+      </div>
+      <button type="button" class="btn-icon" id="btnCollapse" title="Ukryj panel" aria-label="Ukryj panel" aria-expanded="true"><i class="bi bi-chevron-left"></i><span class="visually-hidden">Ukryj panel</span></button>
+    </div>
+
+    <nav class="px-2" id="sideNav">
+      <a href="#" class="nav-link active" data-target="koszty"><i class="bi bi-cash-stack"></i>Koszty</a>
+      <a href="#" class="nav-link" data-target="energia-elektryczna"><i class="bi bi-building"></i>Energia elektryczna</a>
+      <a href="#" class="nav-link" data-target="cieplo"><i class="bi bi-thermometer-half"></i>Ciepło</a>
+      <a href="#" class="nav-link" data-target="paliwa-i-emisje"><i class="bi bi-cloud-fog2"></i>Paliwa i Emisje</a>
+      <a href="#" class="nav-link" data-target="koszyki"><i class="bi bi-wallet2"></i>Koszyki</a>
+      <a href="#" class="nav-link" data-target="wykresy-godzinowe"><i class="bi bi-clock-fill"></i>Wykresy godzinowe</a>
+      {% if optimization is not none %}
+        <a href="#" class="nav-link" data-target="optymalizacja"><i class="bi bi-gear-fill"></i>Optymalizacja</a>
+      {% endif %}
+      <a href="#" class="nav-link" data-target="manual"><i class="bi bi-journal-text"></i>Instrukcja analizy</a>
+    </nav>
+  </aside>
+
+  <main class="content" id="mainContent">
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-2">
+        <!-- usunięto hamburger-menu (#btnToggle) - używamy teraz spójnych ikon btn-icon -->
+
+        <!-- ikona odkrycia panelu; widoczna tylko, gdy sidebar jest ukryty; nadajemy jej wygląd btn-icon -->
+        <button type="button" class="btn-icon reveal-icon d-none" id="btnReveal" title="Pokaż panel" aria-label="Pokaż panel" aria-expanded="false"><i class="bi bi-chevron-right"></i><span class="visually-hidden">Pokaż panel</span></button>
+
+        <h3 class="mb-0">Koszty</h3>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="text-end muted small">Data: {{ date_today() }}</div>
+      </div>
+    </header>
+
+    <section id="pages">
+      <section class="page" id="page-koszty">
+        {% include "__components/costs.html" %}
+      </section>
+
+      <section class="page d-none" id="page-energia-elektryczna">
+        {% include "__components/electricity.html" %}
+      </section>
+
+      <section class="page d-none" id="page-cieplo">
+        {% include "__components/heat.html" %}
+      </section>
+
+      <section class="page d-none" id="page-paliwa-i-emisje">
+        {% include "__components/fuels_emissions.html" %}
+      </section>
+
+      <section class="page d-none" id="page-koszyki">
+        {% include "__components/aggregates.html" %}
+      </section>
+
+      <section class="page d-none" id="page-wykresy-godzinowe">
+        {% include "__components/hourly.html" %}
+      </section>
+
+      {% if optimization is not none %}
+        <section class="page d-none" id="page-optymalizacja">
+          {% include "__components/optimization.html" %}
+        </section>
+      {% endif %}
+
+      <section class="page d-none" id="page-manual">
+        {% include "__components/manual.html" %}
+      </section>
+
+    </section>
+
+  </main>
+
+  <script>
+    // Sidebar interactions and page routing (bez wykresów Chart.js)
+    const sideNav = document.getElementById('sideNav');
+    const links = sideNav.querySelectorAll('.nav-link');
+    const pages = document.querySelectorAll('.page');
+    const mainTitle = document.querySelector('.topbar h3');
+
+    function showPage(key){
+      pages.forEach(p=>p.classList.add('d-none'));
+      const page = document.getElementById('page-'+key);
+      if(page) page.classList.remove('d-none');
+      // update active link
+      links.forEach(l=>l.classList.toggle('active', l.dataset.target===key));
+      // update header
+      const label = links[Array.from(links).findIndex(l=>l.dataset.target===key)]?.textContent?.trim() || key;
+      mainTitle.textContent = label;
+
+      const plots = page.querySelectorAll('.js-plotly-plot');
+      plots.forEach(p=>{
+        Plotly.Plots.resize(p);
+      });
+    }
+
+    links.forEach(l=>{
+      l.addEventListener('click', (e)=>{e.preventDefault(); const key=l.dataset.target; showPage(key); if(window.innerWidth<992) toggleSidebar(true);} )
+    });
+
+    // Collapse / expand
+    const sidebar = document.getElementById('sidebar');
+    const btnCollapse = document.getElementById('btnCollapse');
+    const btnReveal = document.getElementById('btnReveal');
+
+    function updateRevealVisibility(){
+      const collapsed = sidebar.classList.contains('collapsed');
+      if(btnReveal){
+        btnReveal.classList.toggle('d-none', !collapsed);
+        btnReveal.classList.toggle('show', collapsed);
+      }
+
+      if(btnCollapse) btnCollapse.setAttribute('aria-expanded', String(!collapsed));
+      if(btnReveal) btnReveal.setAttribute('aria-expanded', String(collapsed));
+      if(btnCollapse) btnCollapse.querySelector('i')?.classList?.remove('bi-chevron-right') || 0;
+      if(btnCollapse) btnCollapse.querySelector('i')?.classList?.add('bi-chevron-left') || 0;
+      if(btnReveal){
+        const i = btnReveal.querySelector('i');
+        if(i){
+          i.classList.remove('bi-chevron-left');
+          i.classList.add('bi-chevron-right');
+        }
+      }
+
+      const plots_in_current_page = document.querySelectorAll('.page:not(.d-none) .js-plotly-plot');
+      plots_in_current_page.forEach(p=>{
+        Plotly.Plots.resize(p);
+      });
+    }
+
+    function toggleSidebar(hide){
+      if(hide) sidebar.classList.add('collapsed');
+      else sidebar.classList.toggle('collapsed');
+      document.getElementById('mainContent').classList.toggle('fullwidth', sidebar.classList.contains('collapsed'));
+      updateRevealVisibility();
+    }
+
+    // click + keyboard handlers for icon-like elements and keyboard accessibility
+    function bindIconActivation(el, fn){
+      if(!el) return;
+      el.addEventListener('click', fn);
+      el.addEventListener('keydown', (e)=>{
+        const key = e.key || e.keyCode;
+        if(key === 'Enter' || key === ' ' || key === 'Spacebar' || key === 13 || key === 32){ e.preventDefault(); fn(); }
+      });
+    }
+
+    bindIconActivation(btnCollapse, ()=>toggleSidebar(true));
+    bindIconActivation(btnReveal, ()=>toggleSidebar(false));
+
+    // initialize default page
+    document.addEventListener('DOMContentLoaded', ()=>{
+      if (window.innerWidth < 992) toggleSidebar(true);
+      updateRevealVisibility();
+      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+      tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+      });
+    });
+
+  </script>
+
+  <!-- Bootstrap JS (cdn) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

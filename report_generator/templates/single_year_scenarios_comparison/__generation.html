@@ -1,0 +1,41 @@
+<section id="generation">
+  <h2 class="mb-4">
+    <i class="bi bi-lightning-charge text-primary me-2"></i>
+    Generacja energii – miks źródeł
+  </h2>
+  <!-- Nav tabs -->
+  <ul class="nav nav-tabs" id="generationTabs" role="tablist">
+    {% for tab in yearly_generation_data %}
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link {% if loop.first %}active{% endif %}"
+        id="tab-generation-{{ tab.title.replace(' ', '_') }}"
+        data-bs-toggle="tab"
+        data-bs-target="#generation_tab-{{ tab.title.replace(' ', '_') }}"
+        type="button"
+        role="tab"
+        aria-controls="generation_tab-{{ tab.title.replace(' ', '_') }}"
+        aria-selected="{{ 'true' if loop.first else 'false' }}"
+      >
+        {{ tab.title }}
+      </button>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <!-- Tab panes -->
+  <div class="tab-content border border-top-0 rounded-bottom p-4" id="generationTabsContent">
+    {% for tab in yearly_generation_data %}
+    <div
+      class="tab-pane fade {% if loop.first %}show active{% endif %}"
+      id="generation_tab-{{ tab.title.replace(' ', '_') }}"
+      role="tabpanel"
+      aria-labelledby="tab-generation-{{ tab.title.replace(' ', '_') }}"
+    >
+      <div class="chart-container">
+        {{ tab.content | safe }}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

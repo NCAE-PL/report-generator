@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pl">
+{% from "__utils.j2" import render_tab_view %}
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Porównanie scenariuszy — Zefir</title>
+
+  <link href="/reports/assets__hidden/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/reports/assets__hidden/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/reports/assets__hidden/base_style.css" rel="stylesheet">
+  <script src="scripts.js"></script>
+</head>
+<body>
+  <div class="container-xl mt-4">
+    <header class="d-flex align-items-center justify-content-between mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <div class="logo-placeholder">
+          <img src="/reports/assets__hidden/images/Zefir-logo.png" alt="Logo Zefir">
+        </div>
+        <div>
+          <h1 class="h5 mb-0">Porównanie scenariuszy</h1>
+          <div class="muted small">Zestawienie kluczowych wyników w wielu scenariuszach modelu Zefir dla Polski.</div>
+        </div>
+      </div>
+      <div class="text-end muted small">Wersja: 1.0 · Data: {{ date_today() }}</div>
+    </header>
+
+    <!-- Sekcja: Moce zainstalowane -->
+    <section class="section-card" id="moce-bazowe">
+      <h2 class="h6 mb-3"><i class="bi bi-bar-chart-fill me-2"></i> Moce zainstalowane</h2>
+      <div class="row g-3">
+        <div class="col-xl-8">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-start mb-2">
+              <div>
+                <div class="fw-semibold">Rozkład mocy zainstalowanej (przekrój scenariuszy)</div>
+                <div class="small text-muted">Interaktywny wykres pokazuje porównanie mocy zainstalowanych między scenariuszami według kategorii technologicznych.</div>
+              </div>
+            </div>
+
+            <div class="lazy-load" data-url="plots/installed_capacity.html">
+              <div class="chart-placeholder" style="min-height:360px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-4">
+          <div class="border rounded p-3 h-100">
+            <h5 class="h6 mb-2">Moce — co pokazuje wykres</h5>
+            <p class="small text-muted">Wykres przedstawia rozwój mocy zainstalowanych (GW) w polskim systemie energetycznym w badanym horyzoncie czasowym, w podziale na technologie wytwórcze oraz scenariusze transformacji.</p>
+            <p class="small text-muted">Każdy słupek obrazuje łączną moc zainstalowaną w danym roku, a jego struktura pokazuje udział poszczególnych technologii (OZE, źródła konwencjonalne, magazyny, energetyka jądrowa).</p>
+            <h6 class="h6 mb-2">Jak czytać wyniki</h6>
+            <p class="small text-muted">Wykres pokazuje nie tylko skalę inwestycji, ale przede wszystkim zmianę architektury systemu elektroenergetycznego:</p>
+            <p class="small text-muted">Dostępne są 4 zakładki:</p>
+            <ul class="small text-muted mb-2">
+              <li><strong>Energia elektryczna KSE</strong>: Moc zainstlowana w krajowym systemie elektroenergetycznym.</li>
+              <li><strong>Energia elektryczna użyteczna</strong>: Moc zainstalowana u odbiorców końcowych (lokalnie).</li>
+              <li><strong>Ciepło systemowe</strong>: Moc cieplna w centralnych systemach ciepłowniczych.</li>
+              <li><strong>Ciepło użytkowe</strong>: Moc cieplna zainstlowana u odbiorców końcowych (lokalnie)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekcja: Generacja energii -->
+    <section class="section-card mt-4" id="generacja">
+      <h2 class="h6 mb-3"><i class="bi bi-lightning-charge me-2"></i> Generacja energii</h2>
+      <div class="row g-3">
+        <div class="col-xl-8">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-start mb-2">
+              <div>
+                <div class="fw-semibold">Roczna generacja — porównanie scenariuszy</div>
+                <div class="small text-muted">Porównanie generacji elektrycznej w czasie między scenariuszami — przegląd po kategoriach paliwowych.</div>
+              </div>
+            </div>
+
+            <div class="lazy-load" data-url="plots/yearly_generation.html">
+              <div class="chart-placeholder" style="min-height:360px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-4">
+          <div class="border rounded p-3 h-100">
+            <p class="small text-muted">Wykres prezentuje roczną produkcję energii elektrycznej (TWh) w poszczególnych latach i scenariuszach, z rozbiciem na technologie. W przeciwieństwie do mocy zainstalowanych, pokazuje on rzeczywisty wkład technologii w pokrycie zapotrzebowania na energię.</p>
+            <p class="small text-muted">Uwzględnione są również:</p>
+            <ul class="small text-muted">
+              <li>energia zmagazynowana,</li>
+              <li>energia oddana do systemu,</li>
+              <li>energia niewykorzystana (dump),</li>
+              <li>energia niedostarczona.</li>
+            </ul>
+            <p class="small text-muted">Ten wykres odpowiada na pytania:</p>
+            <ul class="small text-muted">
+              <li>z czego faktycznie produkowana jest energia elektryczna,</li>
+              <li>jak zmienia się miks energetyczny, a nie tylko miks inwestycyjny,</li>
+              <li>czy system ma wystarczającą ilość źródeł sterowalnych,</li>
+              <li>jak duża część potencjału OZE nie jest wykorzystywana bez dodatkowej elastyczności.</li>
+            </ul>
+            <p class="small text-muted">Dostępne są 4 zakładki:</p>
+            <ul class="small text-muted mb-2">
+              <li><strong>Energia elektryczna KSE</strong>: Produkcja energii w krajowym systemie elektroenergetycznym.</li>
+              <li><strong>Energia elektryczna użyteczna</strong>: Energia dostępna dla odbiorców końcowych po uwzględnieniu strat.</li>
+              <li><strong>Ciepło systemowe</strong>: Produkcja ciepła w systemach ciepłowniczych.</li>
+              <li><strong>Ciepło użytkowe</strong>: Ciepło dostarczane bezpośrednio do odbiorców końcowych.</li>
+            </ul>
+          </div>
+         </div>
+      </div>
+    </section>
+
+    <!-- Sekcja: Koszty -->
+    <section class="section-card mt-4" id="koszty">
+      <h2 class="h6 mb-3"><i class="bi bi-cash-coin me-2"></i> Koszty</h2>
+      <div class="row g-3">
+        <div class="col-xl-8">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div>
+                <h3 class="h6 mb-0">Koszty — porównanie scenariuszy</h3>
+                <div class="small text-muted">Skumulowane i roczne koszty systemowe w rozbiciu na kategorie (CAPEX/OPEX/paliwo/emisje).</div>
+              </div>
+            </div>
+
+            <div class="lazy-load" data-url="plots/costs.html">
+              <div class="chart-placeholder" style="min-height:360px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-4">
+          <div class="border rounded p-3 h-100">
+            <p>
+              Wykresy przedstawiają koszty funkcjonowania i transformacji systemu
+              elektroenergetycznego w analizowanych scenariuszach. Analiza została
+              podzielona na dwie zakładki
+            </p>
+
+            <h6 class="h6 mb-2">Skumulowane koszty całkowite</h6>
+            <p>
+              Skumulowane koszty całkowite pokazują narastającą sumę wszystkich kosztów
+              w całym horyzoncie analizy. Linie odpowiadają poszczególnym scenariuszom
+              i umożliwiają ich szybkie porównanie pod względem łącznego kosztu
+              transformacji.
+            </p>
+
+            <h6 class="h6 mb-2">Koszty roczne z podziałem na kategorie</h6>
+            <p>
+              Koszty roczne prezentują średni roczny poziom wydatków w kolejnych latach.
+              Każdy słupek pokazuje strukturę kosztów, obejmującą nakłady inwestycyjne,
+              koszty operacyjne, paliwowe, koszty emisji CO₂ oraz koszty przesyłu.
+              Wykres pozwala prześledzić, jak zmienia się profil kosztów w czasie
+              i pomiędzy scenariuszami.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekcja: Emisje -->
+    <section class="section-card mt-4" id="emisje">
+      <h2 class="h6 mb-3"><i class="bi bi-cloud-haze2 me-2"></i> Emisje</h2>
+      <div class="row g-3">
+        <div class="col-xl-8">
+          <div class="border rounded p-3 h-100">
+            <div class="d-flex align-items-start mb-2">
+              <div>
+                <div class="fw-semibold">Emisje CO₂ — porównanie scenariuszy</div>
+                <div class="small text-muted">Porównanie emisji między scenariuszami rok po roku.</div>
+              </div>
+            </div>
+
+            <div class="lazy-load" data-url="plots/emissions.html">
+              <div class="chart-placeholder" style="min-height:360px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-4">
+          <div class="border rounded p-3 h-100">
+            <h5 class="h6 mb-2">Wykres przedstawia roczne emisje CO₂ w badanym okreśie dla wszystkich analizowanych scenariuszy. Linie umożliwiają bezpośrednie porównanie tempa i skali redukcji emisji.</h5>
+            <h6 class="h6 mb-2">Znaczenie systemowe i polityczne</h6>
+            <p class="small text-muted">Wykres emisji:</p>
+            <ul class="small text-muted">
+              <li>pokazuje realny efekt polityki energetycznej na klimat,</li>
+              <li>pozwala ocenić zgodność scenariuszy z celami UE i neutralnością klimatyczną,</li>
+              <li>ujawnia koszt braku kluczowych technologii niskoemisyjnych,</li>
+              <li>wskazuje, które ścieżki transformacji wymagają największych nakładów kompensacyjnych.</li>
+            </ul>
+          </div>
+         </div>
+      </div>
+    </section>
+
+    <div class="border rounded p-3 mt-4 bg-light small-muted">
+      <strong>Informacja o danych:</strong> Dane pochodzą z katalogów scenariuszy — mogą zawierać nieścisłości. Sprawdź źródła i założenia przy reprodukowaniu wyników.
+    </div>
+
+  </div>
+
+  <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+  <script src="/reports/assets__hidden/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

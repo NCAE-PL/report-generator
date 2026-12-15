@@ -1,0 +1,67 @@
+<div class="row g-3 align-items-stretch">
+  <div class="col-xl-4 col-lg-12">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Zapotrzebowanie
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Prognoza całkowitego zapotrzebowania na energię cieplną w podziale na poszczególne grupy odbiorców lub typy budynków. Wykres służy do analizy struktury popytu oraz monitorowania sezonowej i długofalowej zmienności potrzeb grzewczych, stanowiąc podstawę do wymiarowania systemów zasilania.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ heat_inner.demand | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-lg-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Moc zainstalowana w źródłach lokalnych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Zestawienie nominalnego potencjału jednostek wytwórczych i magazynów ciepła zainstalowanych bezpośrednio u odbiorców końcowych. Wizualizacja pozwala na ocenę stopnia decentralizacji zaopatrzenia w ciepło oraz skali inwestycji w rozproszoną infrastrukturę grzewczą.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ heat_inner.installed_capacity | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-lg-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Moc zainstalowana w źródłach centralnych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Prezentacja potencjału wytwórczego wielkoskalowych systemów ciepłowniczych oraz centralnych źródeł energii. Wykres obrazuje zdolność systemowej infrastruktury do zabezpieczenia dostaw ciepła sieciowego oraz gotowość do pokrycia szczytowego obciążenia termicznego.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ heat_outer.installed_capacity | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Generacja w źródłach lokalnych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Analiza wolumenu energii cieplnej faktycznie dostarczonej przez lokalne urządzenia grzewcze. Umożliwia weryfikację stopnia pokrycia potrzeb cieplnych przez źródła rozproszone oraz ocenę efektywności wykorzystania technologii zainstalowanych u odbiorców.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ heat_inner.generation | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Generacja w źródłach centralnych
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Zestawienie energii cieplnej wytworzonej przez centralne źródła systemowe i dostarczonej do sieci ciepłowniczych. Wizualizacja przedstawia rolę systemowej infrastruktury energetycznej w bilansowaniu zapotrzebowania oraz pozwala na monitorowanie stopnia wykorzystania jednostek centralnych.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ heat_outer.generation | safe }}
+      </div>
+    </div>
+  </div>
+</div>

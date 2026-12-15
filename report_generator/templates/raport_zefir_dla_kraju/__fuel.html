@@ -1,0 +1,50 @@
+<section id="fuel_use">
+  <h2 class="mb-4">
+    <i class="bi bi-fuel-pump-fill text-danger me-2"></i>
+    Zużycie paliw – paliwa stałe i gazowe
+  </h2>
+
+  <p>
+    W scenariuszu przejścia energetycznego przeanalizowano zmiany w zużyciu paliw kopalnych – w szczególności <strong>węgla kamiennego</strong>, <strong>węgla brunatnego</strong> oraz <strong>gazu ziemnego</strong>. Spadek zapotrzebowania na paliwa stałe wynika z odchodzenia od elektrowni węglowych oraz modernizacji ciepłownictwa systemowego. Z kolei zużycie gazu może początkowo rosnąć jako paliwa przejściowego, by następnie ustępować miejsca technologiom bezemisyjnym.
+  </p>
+
+  <p>
+    <em>W 2024 roku całkowite zużycie paliw stałych wyniosło około <!-- PLACEHOLDER: zużycie paliw stałych 2024 --> PJ, a gazu ziemnego <!-- PLACEHOLDER: zużycie gazu 2024 --> PJ. Do roku 2050 wartości te spadły odpowiednio do <!-- PLACEHOLDER: paliwa stałe 2050 --> PJ i <!-- PLACEHOLDER: gaz 2050 --> PJ.</em>
+  </p>
+
+  <!-- Nav tabs -->
+  <ul class="nav nav-tabs" id="fuelTabs" role="tablist">
+    {% for tab in fuel_consumption_data %}
+    <li class="nav-item" role="presentation">
+      <button
+        class="nav-link {% if loop.first %}active{% endif %}"
+        id="tab-fuel-{{ tab.title.replace(' ', '_') }}"
+        data-bs-toggle="tab"
+        data-bs-target="#fuel_tab-{{ tab.title.replace(' ', '_') }}"
+        type="button"
+        role="tab"
+        aria-controls="fuel_tab-{{ tab.title.replace(' ', '_') }}"
+        aria-selected="{{ 'true' if loop.first else 'false' }}"
+      >
+        {{ tab.title }}
+      </button>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <!-- Tab panes -->
+  <div class="tab-content border border-top-0 rounded-bottom p-4" id="fuelTabsContent">
+    {% for tab in fuel_consumption_data %}
+    <div
+      class="tab-pane fade {% if loop.first %}show active{% endif %}"
+      id="fuel_tab-{{ tab.title.replace(' ', '_') }}"
+      role="tabpanel"
+      aria-labelledby="tab-fuel-{{ tab.title.replace(' ', '_') }}"
+    >
+      <div class="chart-container">
+        {{ tab.content | safe }}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

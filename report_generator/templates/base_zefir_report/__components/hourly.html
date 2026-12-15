@@ -1,0 +1,106 @@
+<div class="row g-3 align-items-stretch">
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Profil energii elektrycznej (lokalnie) – obecnie
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Analiza godzinoweej generacji energii elektrycznej na poziomie rozproszonym w stanie bazowym. Wykres obrazuje wyjściowe wzorce zużycia oraz sposób ich pokrycia przez istniejącą infrastrukturę lokalną i sieć, stanowiąc punkt odniesienia dla procesów optymalizacyjnych.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ ee_inner.first_year | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Energia elektryczna lokalna decolowo
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Symulacja godzinowej pracy zoptymalizowanego miksu technologii lokalnych w wybranym roku przyszłym. Wizualizacja przedstawia przewidywaną współpracę nowych źródeł wytwórczych, magazynów energii oraz sieci w celu stabilnego zaspokojenia potrzeb energetycznych odbiorców.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ ee_inner.last_year | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Ciepło lokalne obecnie
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Rozkład godzinowy produkcji ciepła przez rozproszone urządzenia grzewcze w stanie wyjściowym. Wykres pozwala na wgląd w charakterystykę pracy istniejących źródeł ciepła zainstalowanych u odbiorców oraz ocenę ich wydajności w zaspokajaniu potrzeb termicznych przed modernizacją.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ heat_inner.first_year | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Ciepło lokalne docelowo
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Docelowy profil godzinowej produkcji i magazynowania ciepła na poziomie lokalnym. Wizualizacja ilustruje współdziałanie zoptymalizowanych technologii grzewczych (np. pomp ciepła) oraz magazynów buforowych w celu efektywnego pokrycia zapotrzebowania cieplnego budynków.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ heat_inner.last_year | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Energia elektryczna centralna obecnie
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Zestawienie godzinowej charakterystyki pracy systemowych źródeł wytwórczych w roku bazowym. Wykres służy do analizy historycznego sposobu bilansowania zapotrzebowania w skali makro oraz identyfikacji okresów największego obciążenia infrastruktury centralnej przed transformacją.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ ee_outer.first_year | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Energia elektryczna centralna docelowo
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Zoptymalizowany profil godzinowej pracy jednostek systemowych oraz wielkoskalowych magazynów energii. Wykres obrazuje rolę nowoczesnej infrastruktury centralnej w bilansowaniu systemu elektroenergetycznego zgodnie z założeniami przyjętej ścieżki rozwoju.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ ee_outer.last_year | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Ciepło centralne obecnie
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Analiza godzinowej pracy centralnych systemów ciepłowniczych i jednostek kogeneracyjnych w roku bazowym. Wykres przedstawia sposób zasilania sieci ciepłowniczych przed transformacją, umożliwiając ocenę elastyczności istniejących źródeł w odpowiedzi na zmienne zapotrzebowanie.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ heat_outer.first_year | safe }}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card card-modern h-100">
+      <div class="card-title">
+        Ciepło centralne docelowo
+        <div class="info-tooltip align-self-right" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="Symulacja pracy zmodernizowanych, centralnych źródeł ciepła oraz wielkoskalowych magazynów termicznych. Wykres obrazuje funkcjonowanie nowoczesnego systemu ciepłowniczego, uwzględniając współpracę różnorodnych technologii w celu zapewnienia stabilnych dostaw ciepła sieciowego.">
+          <i class="bi bi-info-circle"></i>
+        </div>
+      </div>
+      <div class="card-body">
+        {{ heat_outer.last_year | safe }}
+      </div>
+    </div>
+  </div>
+</div>
